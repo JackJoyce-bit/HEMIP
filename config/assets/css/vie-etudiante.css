@@ -1,0 +1,1049 @@
+
+/* =========================================
+   VIE ÉTUDIANTE HEMIP
+========================================= */
+
+.student-life {
+    width: 100%;
+    padding: 120px 6vw;
+    background: #ffffff;
+    color: #17131d;
+    box-sizing: border-box;
+}
+
+.student-life * {
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: Arial, sans-serif; 
+}
+
+a {
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   INTRO
+========================================= */
+
+.life-intro {
+    max-width: 850px;
+    margin: 0 auto 70px;
+    text-align: center;
+}
+
+.life-eyebrow {
+    display: inline-block;
+    margin-bottom: 18px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--primary);
+}
+
+.life-intro h1 {
+    margin: 0;
+    font-size: clamp(42px, 6vw, 82px);
+    line-height: .95;
+    letter-spacing: -3px;
+    font-weight: 800;
+}
+
+.life-intro h1 span {
+    color:var(--primary-dark);
+}
+
+.life-intro p {
+    max-width: 680px;
+    margin: 28px auto 0;
+    color: black;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   CONTROLS
+========================================= */
+
+.life-controls {
+    max-width: 1250px;
+    margin: 0 auto 25px;
+}
+
+.life-search {
+    width: 100%;
+    max-width: 500px;
+    height: 58px;
+
+    margin-bottom: 25px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 20px;
+
+    border: 1px solid #e8e4ed;
+    border-radius: 100px;
+
+    background: #faf9fc;
+
+    transition: .3s ease;
+}
+
+.life-search:focus-within {
+    border-color:var(--dark);
+    box-shadow: 0 0 0 4px rgba(156, 91, 239, .08);
+}
+
+.life-search svg {
+    width: 20px;
+    height: 20px;
+
+    margin-right: 12px;
+
+    fill: none;
+    stroke: #0b4ea2;
+    stroke-width: 1.8;
+}
+
+.life-search input {
+    width: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    font-family: inherit;
+    font-size: 14px;
+    color: #17131d;
+}
+
+.life-search input::placeholder {
+    color: var(--dark);
+}
+
+
+/* =========================================
+   TAGS
+========================================= */
+
+.activity-filters {
+    display: flex;
+    gap: 10px;
+
+    overflow-x: auto;
+
+    padding-bottom: 8px;
+
+    scrollbar-width: none;
+}
+
+.activity-filters::-webkit-scrollbar {
+    display: none;
+}
+
+.filter-tag {
+    flex-shrink: 0;
+
+    border: 1px solid #e5e0ea;
+
+    padding: 11px 19px;
+
+    border-radius: 100px;
+
+    background: #ffffff;
+
+    color: var(--primary);
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: .25s ease;
+}
+
+.filter-tag:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.filter-tag.active {
+    background: #17131d;
+    color: #ffffff;
+    border-color: #17131d;
+}
+
+
+/* =========================================
+   COUNTER
+========================================= */
+
+.activity-result {
+    max-width: 1250px;
+    margin: 0 auto 22px;
+
+    color:var(--primary);
+
+    font-size: 13px;
+}
+
+.activity-result span {
+    color: #17131d;
+    font-weight: 800;
+}
+
+
+/* =========================================
+   GRID
+========================================= */
+
+.activities-grid {
+    max-width: 1250px;
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 35px 28px;
+}
+
+
+/* =========================================
+   CARD
+========================================= */
+
+.activity-card {
+    min-width: 0;
+
+    border: 1px solid #e9e5ed;
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    padding: 10px;
+
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease;
+
+    animation: activityAppear .5s ease both;
+}
+
+.activity-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 25px 60px rgba(30, 20, 40, .10);
+}
+
+
+/* =========================================
+   GALERIE DES ACTIVITÉS
+========================================= */
+
+.activity-gallery {
+
+    position: relative;
+
+    width: 100%;
+    height: 330px;
+
+    display: grid;
+
+    grid-template-columns: 1.5fr 1fr;
+    grid-template-rows: 1fr 1fr;
+
+    gap: 4px;
+
+    overflow: hidden;
+
+    background: #eeeaf2;
+}
+
+
+/* =========================================
+   GRANDE IMAGE
+========================================= */
+
+.gallery-main {
+
+    grid-column: 1;
+    grid-row: 1 / 3;
+
+    overflow: hidden;
+}
+
+
+.gallery-main img {
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    cursor: zoom-in;
+
+    transition: transform .5s ease;
+
+}
+
+
+.gallery-main:hover img {
+
+    transform: scale(1.04);
+
+}
+
+
+/* =========================================
+   PETITES IMAGES
+========================================= */
+
+.gallery-secondary {
+
+    grid-column: 2;
+    grid-row: 1 / 3;
+
+    display: grid;
+
+    grid-template-rows: 1fr 1fr;
+
+    gap: 4px;
+
+    min-width: 0;
+
+}
+
+
+.gallery-secondary img {
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    cursor: zoom-in;
+
+    transition: transform .5s ease;
+
+}
+
+
+.gallery-secondary img:hover {
+
+    transform: scale(1.04);
+
+}
+
+
+/* =========================================
+   2 IMAGES
+========================================= */
+
+.activity-gallery.two-images {
+
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr;
+}
+
+
+.activity-gallery.two-images .gallery-main {
+
+    grid-column: 1;
+    grid-row: 1;
+}
+
+
+.activity-gallery.two-images .gallery-secondary {
+
+    grid-column: 2;
+    grid-row: 1;
+
+    display: block;
+
+}
+
+
+/* =========================================
+   1 IMAGE
+========================================= */
+
+.activity-gallery.one-image {
+
+    display: block;
+
+}
+
+
+.activity-gallery.one-image > img {
+
+    width: 100%;
+    height: 100%;
+object-fit:cover;
+
+    cursor: zoom-in;
+
+    transition: transform .5s ease;
+
+}
+
+
+.activity-gallery.one-image > img:hover {
+
+    transform: scale(1.03);
+
+}
+
+
+/* =========================================
+   NOMBRE DE PHOTOS
+========================================= */
+
+.photo-count {
+
+    position: absolute;
+
+    right: 14px;
+    bottom: 14px;
+
+    z-index: 5;
+
+    padding: 8px 12px;
+
+    border-radius: 50px;
+
+    background: rgba(20, 16, 25, .75);
+
+    backdrop-filter: blur(10px);
+
+    color: #fff;
+
+    font-size: 11px;
+    font-weight: 700;
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .activity-gallery {
+
+        height: 270px;
+
+        grid-template-columns: 1.45fr 1fr;
+
+        gap: 3px;
+
+    }
+
+    .gallery-secondary {
+
+        gap: 3px;
+
+    }
+
+}
+
+
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.activity-content {
+    padding: 27px 28px 30px;
+}
+
+.activity-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 18px;
+}
+
+.activity-number {
+    font-size: 12px;
+    font-weight: 800;
+
+    color: var(--primary);
+}
+
+.activity-tag {
+    padding: 7px 11px;
+
+    border-radius: 100px;
+
+    background: #f4edff;
+
+    color: #073570;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.activity-content h2 {
+    margin: 0 0 13px;
+
+    font-size: clamp(21px, 2vw, 28px);
+    line-height: 1.15;
+
+    letter-spacing: -.7px;
+}
+
+.activity-content p {
+    margin: 0;
+
+    color: black;
+
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+
+
+/* =========================================
+   NO RESULT
+========================================= */
+
+.no-results {
+    display: none;
+
+    max-width: 600px;
+
+    margin: 70px auto;
+
+    text-align: center;
+
+    color: var(--primary);
+}
+
+.no-results.show {
+    display: block;
+}
+
+.no-results div {
+    margin-bottom: 10px;
+
+    font-size: 45px;
+}
+
+.no-results h3 {
+    margin: 0 0 8px;
+
+    color: #17131d;
+
+    font-size: 24px;
+}
+
+.no-results p {
+    margin: 0;
+
+    font-size: 14px;
+}
+
+
+/* =========================================
+   LIGHTBOX
+========================================= */
+
+.activity-lightbox {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 99999;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    background: rgba(10, 8, 13, .95);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity .3s ease,
+        visibility .3s ease;
+
+}
+
+
+.activity-lightbox.open {
+
+    opacity: 1;
+    visibility: visible;
+
+}
+
+
+/* IMAGE */
+
+.lightbox-content {
+
+    position: relative;
+
+    width: min(1000px, 90vw);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+}
+
+
+#lightboxImage {
+
+    max-width: 100%;
+
+    max-height: 78vh;
+
+    object-fit: contain;
+
+    border-radius: 12px;
+
+}
+
+
+/* INFORMATIONS */
+
+.lightbox-info {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-top: 15px;
+
+    color: white;
+
+    font-size: 13px;
+
+}
+
+
+#lightboxTitle {
+
+    font-weight: 700;
+
+}
+
+
+#lightboxCounter {
+
+    opacity: .6;
+
+}
+
+
+/* BOUTONS */
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+
+    position: absolute;
+
+    z-index: 10;
+
+    border: none;
+
+    color: white;
+
+    background: rgba(255,255,255,.1);
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    transition: .25s ease;
+
+}
+
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+
+    background: rgba(255,255,255,.22);
+
+}
+
+
+
+
+/* FERMER */
+
+.lightbox-close {
+
+    top: 25px;
+    right: 30px;
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+
+    font-size: 32px;
+
+}
+
+
+
+
+
+/* PREVIOUS */
+
+.lightbox-prev {
+
+    left: 25px;
+    top: 50%;
+
+    width: 55px;
+    height: 55px;
+
+    border-radius: 50%;
+
+    transform: translateY(-50%);
+
+    font-size: 40px;
+
+}
+
+
+/* NEXT */
+
+.lightbox-next {
+
+    right: 25px;
+    top: 50%;
+
+    width: 55px;
+    height: 55px;
+
+    border-radius: 50%;
+
+    transform: translateY(-50%);
+
+    font-size: 40px;
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .activity-lightbox {
+
+        padding: 15px;
+
+    }
+
+
+    #lightboxImage {
+
+        max-width: 95vw;
+
+        max-height: 72vh;
+
+    }
+
+
+    .lightbox-prev,
+    .lightbox-next {
+
+        width: 42px;
+        height: 42px;
+
+        font-size: 30px;
+
+    }
+
+
+    .lightbox-prev {
+
+        left: 8px;
+
+    }
+
+
+    .lightbox-next {
+
+        right: 8px;
+
+    }
+
+
+    .lightbox-close {
+
+        top: 12px;
+        right: 12px;
+
+    }
+
+
+    .lightbox-info {
+
+        font-size: 11px;
+
+    }
+
+}
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+@keyframes activityAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   TABLETTE
+========================================= */
+
+@media (max-width: 850px) {
+
+    .student-life {
+        padding: 90px 5vw;
+    }
+
+    .activities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-gallery {
+        height: 360px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .student-life {
+        padding: 70px 18px;
+    }
+
+    .life-intro {
+        margin-bottom: 50px;
+    }
+
+    .life-intro h1 {
+        font-size: 45px;
+        letter-spacing: -2px;
+    }
+
+    .life-intro p {
+        font-size: 14px;
+    }
+
+    .activity-gallery {
+        height: 270px;
+    }
+
+    .activity-content {
+        padding: 43px 31px 35px;
+    }
+
+    .activity-content h2 {
+        font-size: 22px;
+    }
+
+    .activity-content p {
+        font-size: 13px;
+    }
+
+    .activity-lightbox {
+        padding: 20px;
+    }
+
+    #lightboxImage {
+        max-width: 94vw;
+        max-height: 70vh;
+    }
+
+    .lightbox-prev,
+    .lightbox-next {
+        width: 40px;
+        height: 40px;
+
+        font-size: 28px;
+    }
+
+    .lightbox-prev {
+        left: 10px;
+    }
+
+    .lightbox-next {
+        right: 10px;
+    }
+
+    .lightbox-close {
+        top: 15px;
+        right: 15px;
+    }
+
+    .lightbox-info {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+}
+
+
+/* =========================================
+   PETIT MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+    .life-intro h1 {
+        font-size: 38px;
+    }
+
+    .activity-gallery {
+        height: 230px;
+    }
+
+}
+
+/* =========================================
+   MEDIA VIDEO
+========================================= */
+
+.activity-media {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #111;
+    border-radius: 12px;
+}
+
+.activity-media.video-media video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* Badge VIDÉO */
+
+.media-type {
+    position: absolute;
+
+    top: 15px;
+    left: 15px;
+
+    padding: 8px 12px;
+
+    border-radius: 100px;
+
+    background: rgba(20, 16, 25, .72);
+
+    backdrop-filter: blur(10px);
+
+    color: white;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: .8px;
+}
+
+
+/* Une seule photo */
+
+.activity-gallery.single-image {
+    overflow: hidden;
+    
+}
+
+.activity-gallery.single-image img {
+
+object-fit:contain;
+
+   
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .activity-media {
+        height: 270px;
+    }
+
+}

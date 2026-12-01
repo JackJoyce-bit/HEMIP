@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>Développeurs — HEMIP</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <meta name="application-name" content="HEMIP">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="HEMIP">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="assets/css/pwa.css">
+    <link rel="stylesheet" href="assets/css/hemip-theme.css">
+  <!-- CSS GLOBAL HEMIP -->
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/hemip-theme.css">
+     <!-- Remix Icon -->
+    <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
+     <!-- favicon -->
+    <link rel="icon" type="image/png" href="assets/icons/hemip-192.png">
+  
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{
+ --bg:#f7f8fc;--surface:#fff;--ink:#171923;--muted:#747b8c;--line:#e9ebf2;
+ --blue:#5367ed;--blue2:#e9ecff;--lav:#f0edff;--lime:#d9f36a;
+ --radius:22px;--shadow:0 14px 40px rgba(28,35,68,.07)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.container{width:min(1160px,calc(100% - 48px));margin:10% auto;}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px 'Space Grotesk',sans-serif;letter-spacing:-.6px}
+.brand-mark{width:36px;height:36px;border-radius:12px;background:var(--ink);color:white;display:grid;place-items:center;font-size:15px}
+.brand span small{display:block;font:600 8px 'DM Sans',sans-serif;color:var(--muted);letter-spacing:1.5px;margin-top:1px}
+.navlinks{display:flex;gap:30px;font-size:12px;font-weight:600;color:#62697a}
+.navlinks a:hover{color:var(--blue)}
+.nav-contact{font-size:11px;font-weight:700;background:var(--ink);color:white;border-radius:30px;padding:11px 17px}
+.hero{padding:83px 0 58px}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:end;gap:35px}
+.eyebrow{display:flex;align-items:center;gap:9px;color:var(--blue);font-size:10px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase}
+.eyebrow:before{content:"";width:19px;height:2px;background:var(--blue)}
+h1,h2,h3,p{margin-top:0}
+h1{font:600 clamp(48px,7vw,82px)/.99 'Space Grotesk',sans-serif;letter-spacing:-5px;margin:19px 0 0}
+h1 em{font-style:normal;color:var(--blue)}
+.hero-note{max-width:330px;color:var(--muted);font-size:20px;line-height:1.8;padding-bottom:5px}
+.hero-note b{color:var(--ink);font-weight:700}
+.hero-rule{height:1px;background:var(--line);margin-top:50px}
+.team-intro{display:flex;justify-content:space-between;align-items:center;padding:27px 0 22px}
+.team-intro h2{font:600 24px 'Space Grotesk',sans-serif;letter-spacing:-.8px;margin:0}
+.team-intro p{font-size:18px;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:92px}
+.person{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.25s;box-shadow:0 4px 16px rgba(30,40,80,.025)}
+.person:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.portrait {
+    width: 100%;
+    height: 325px;
+    overflow: hidden;
+    background: #f1effa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.portrait img,
+.member-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important;
+    object-position: center;
+    display: block;
+}
+.person:nth-child(2) .portrait{background:#eeeafa}
+.person:nth-child(3) .portrait{background:#e9f1ef}
+.person:nth-child(4) .portrait{background:#f4eced}
+.person:nth-child(5) .portrait{background:#edf0e6}
+.person:nth-child(6) .portrait{background:#e9eff5}
+.portrait:before{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(48,59,100,.1);border-radius:50%}
+.portrait:after{content:"";position:absolute;width:168px;height:168px;border:1px solid rgba(48,59,100,.1);border-radius:50%}
+.avatar{position:relative;z-index:1;width:116px;height:116px;border-radius:50%;display:grid;place-items:center;background:#d4dcff;color:#485ce0;font:600 31px 'Space Grotesk',sans-serif;border:5px solid rgba(255,255,255,.8)}
+.person:nth-child(2) .avatar{background:#dcd4ff;color:#7358ca}
+.person:nth-child(3) .avatar{background:#cde9dd;color:#28795f}
+.person:nth-child(4) .avatar{background:#f0d5dc;color:#a34c69}
+.person:nth-child(5) .avatar{background:#e2e9c5;color:#63752d}
+.person:nth-child(6) .avatar{background:#d0e1f0;color:#38678f}
+.photo-hint{position:absolute;bottom:15px;left:17px;font-size:9px;color:#7c8495;background:rgba(255,255,255,.65);padding:6px 9px;border-radius:20px}
+.person-body{padding:22px 22px 20px}
+.role{display:inline-block;font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:var(--blue);font-weight:700;background:var(--blue2);padding:6px 9px;border-radius:20px}
+.person h3{font:600 23px 'Space Grotesk',sans-serif;letter-spacing:-.8px;margin:13px 0 5px}
+.contribution{font-size:11px;line-height:1.6;color:var(--muted);min-height:36px;margin:0 0 17px}
+.skills{display:flex;gap:6px;flex-wrap:wrap;min-height:25px}
+.skill{font-size:9px;color:#555d70;background:#f3f4f8;border-radius:6px;padding:5px 8px}
+.links{display:flex;gap:8px;border-top:1px solid var(--line);margin-top:18px;padding-top:15px}
+.social{width:34px;height:34px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:#555d70;font-size:11px;font-weight:700;transition:.2s}
+.social:hover{background:var(--ink);border-color:var(--ink);color:white}
+.social.whatsapp:hover{background:#159c65;border-color:#159c65}
+.social svg{width:15px;height:15px;fill:currentColor}
+.social-label{font-size:10px;color:#858b99;align-self:center;margin-left:auto}
+.bottom{background:#171923;color:white;padding:65px 0}
+.bottom-inner{display:flex;align-items:center;justify-content:space-between;gap:25px}
+.bottom h2{font:600 clamp(26px,4vw,39px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-1.4px;max-width:550px;margin:12px 0 0}
+.bottom .eyebrow{color:var(--blue)}
+.bottom .eyebrow:before{background:var(--blue)}
+.bottom-copy{max-width:300px;color:#aeb3c1;font-size:11px;line-height:1.8}
+.bottom-copy a{display:inline-block;margin-top:12px;color:var(--ink);background:var(--blue);padding:11px 15px;border-radius:30px;font-weight:700}
+.btn-blue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 5%;
+    padding: 14px 28px;
+
+    background: #2563eb;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 50px;
+
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: transform 0.25s ease,
+                background 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.btn-blue:hover {
+    transform: scale(0.94);
+    background: #1d4ed8;
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25);
+}
+
+.btn-blue:active {
+    transform: scale(0.88);
+}
+
+.btn-blue a {color: #ffffff;}
+@media(max-width:850px){
+ .hero-grid{grid-template-columns:1fr;gap:20px}.hero-note{max-width:530px}
+ .grid{grid-template-columns:repeat(2,1fr)}.portrait{height:230px}
+ .bottom-inner{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:560px){
+ .container{width:calc(100% - 30px)}header{height:68px}.navlinks{display:none}
+ .hero{padding:62px 0 40px}h1{font-size:54px;letter-spacing:-3px}
+ .team-intro{align-items:flex-start;flex-direction:column;gap:7px}
+ .grid{grid-template-columns:1fr;gap:14px;padding-bottom:60px}
+ .portrait{height:250px}.person-body{padding:20px}
+ .bottom{padding:50px 0}.foot{align-items:flex-start;flex-direction:column}
+}
+</style>
+
+   
+
+</head>
+<body>
+
+ <header class="header">
+
+    <nav class="navbar">
+
+        <!-- LOGO -->
+      <a href="#" class="logo">
+    <img src="assets/img/logo-hemip.jpg" alt="Logo HEMIP">
+    <span>HEMIP</span>
+</a>
+
+
+        <!-- BOUTON MOBILE -->
+        <button class="menu-btn" id="menu-btn">
+            <i class="ri-menu-line"></i>
+        </button>
+
+
+        <!-- MENU -->
+        <ul class="nav-list" id="nav-list">
+
+            <li>
+                <a href="index.php">Accueil</a>
+            </li>
+
+            
+
+
+            <!-- DROPDOWN FORMATION -->
+            <li class="dropdown">
+
+                <button class="dropdown-btn">
+                    Formation
+                    <i class="ri-arrow-down-s-line"></i>
+                </button>
+
+                <ul class="dropdown-menu">
+
+                    <!-- SOUS MENU pole technique-->
+                    <li class="submenu">
+
+                        <button class="submenu-btn">
+                            Pôle technique
+
+                            <i class="ri-arrow-right-s-line"></i>
+                        </button>
+
+                        <ul class="submenu-menu">
+                            <li><a href="GP.html">Génie Pétrolier</a></li>
+                            <li><a href="GL.html">Génie Logiciel</a></li>
+                            <li><a href="RT.html">Réseaux et Télécommunication</a></li>
+                            <li><a href="MI.html">Maintenance industrielle</a></li>
+                            <li><a href="AII.html">Automatisation et informatique industriel</a></li>
+                            
+                            
+                          
+                        </ul>
+
+                    </li>
+                    
+
+                    <!-- SOUS MENU -->
+                    <li class="submenu">
+
+                        <button class="submenu-btn">
+                            Pôle Commercial
+                            <i class="ri-arrow-right-s-line"></i>
+                        </button>
+
+                        <ul class="submenu-menu">
+                            <li><a href="DAE.html">Droit des affaires et des entreprises</a></li>
+                            <li><a href="GLT.html">Gestion Logistique et transport</a></li>
+                            <li><a href="BFA.html">Banque et Finance des assurances</a></li>
+                            <li><a href="CIT.html">Commerce international et transit</a></li>
+                           <li><a href="GFC.html">Gestion finance et comptable</a></li>       
+                         <li><a href="MRH.html">Management des Ressources Humaines</a></li> 
+                        </ul>
+
+                    </li>
+
+                </ul>
+
+            </li>
+            <li>
+                <a href="Inscription.php" onclick="afficherFormulaire()">Inscription</a>
+            </li>
+
+            <li>
+                <a href="vie-etudiante.html">Actualité</a>
+            </li>
+
+
+            <li>
+                <a href="contact.php#contact">Contact</a>
+            </li>
+ <li>
+                <a href="#"><i class="ri-admin-line"></i></a>
+            </li>
+            
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<main>
+ <div class="container">
+  <div class="hero-grid">
+   <div><div class="eyebrow">Les esprits derrière le projet</div><h1>Fait par nous<br><em>Pour HEMIP</em></h1></div>
+   <p class="hero-note">Un projet, plusieurs talents. Découvrez les étudiants qui ont développé le site web de HEMIP, leur contributions et ce qu'elles savent faire.</p>
+  </div>
+  <div class="hero-rule"></div>
+ </div>
+</section>
+
+<section class="container" id="equipe">
+ <div class="team-intro"><h2>Notre équipe<span style="color:var(--blue)"></span></h2><p>Les talents, les rôles et les contributions.</p></div>
+ <div class="grid">
+
+  <!-- Dupliquez une carte .person pour ajouter un membre. Remplacez les textes et liens d'exemple. -->
+  <article class="person">
+ <div class="portrait"><div class="avatar">KALA</div></div>
+   <div class="person-body">
+    <span class="role">Président des étudiants</span>
+    <h3>Alain Junior KALA</h3>
+    <p class="contribution">En tant que président des étudiants, je représente la communauté estudiantine auprès de l'administration et veille à faire entendre sa voix. Mon engagement sur le projet repose sur l'écoute, et la volonté de contribuer à une vie étudiante dynamique et épanouissante.</p>
+    <div class="skills"><span class="skill">Représentation estudiantine</span><span class="skill">Négociation & Médiation</span><span class="skill">Communication institutionnelle</span></div>
+    <div class="links">
+     <a class="social whatsapp" href="https://wa.me/242066934574" target="_blank" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+     <span class="social-label"><a href="https://wa.me/242066934574">Contactez moi ↗</a></span>
+    </div>
+   </div>
+  </article>
+  
+  <article class="person">
+<div class="portrait"><div class="avatar">Dora</div></div>
+   <div class="person-body">
+    <span class="role">Développeuse Front-end</span>
+    <h3>Dora MALOUMBI</h3>
+    <p class="contribution">Je conçois des interfaces web modernes, intuitives et responsives, en mettant l'accent sur l'expérience utilisateur, l'esthétique et la performance. Je transforme les idées en interfaces fonctionnelles, accessibles, responsive et adaptées à tous les écrans.</p>
+    <div class="skills"><span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span><span class="skill">GSAP</span><span class="skill">Git & GitHub</span></div>
+    <div class="links">
+     <a class="social whatsapp" href="https://wa.me/242069965717" target="_blank" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+     <a class="social" href="https://github.com/dora-divine" target="_blank" aria-label="GitHub"><i class="ri-github-line"></i></a>
+     <a class="social" href="mailto:doramaloumbi@gmail.com" aria-label="E-mail">✉</a>
+     <span class="social-label"><a href="https://wa.me/242069965717">Contactez moi ↗</a></span>
+    </div>
+   </div>
+  </article>
+
+  <article class="person">
+   <div class="portrait"><div class="avatar">Keith</div></div>
+   <div class="person-body">
+    <span class="role">Développeur Back-end</span>
+    <h3>Keith Laurent MONDZALI</h3>
+    <p class="contribution">Je développe et optimise les fonctionnalités côté serveur afin de garantir le bon fonctionnement des applications web. Je travaille sur la logique métier, la gestion des bases de données et le traitement des données.</p>
+    <div class="skills"><span class="skill">PHP</span><span class="skill">MySQL</span><span class="skill">JavaScript</span><span class="skill">Git & GitHub</span><span class="skill">XAMP</span></div>
+    <div class="links">
+     <a class="social whatsapp" href="https://wa.me/242064403310" target="_blank" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+     <a class="social" href="https://github.com/JackJoyce-bit" target="_blank" aria-label="GitHub"><i class="ri-github-line"></i></a>
+     <a class="social" href="mailto:joycemondza@gmail.com" aria-label="E-mail">✉</a>
+     <span class="social-label"><a href="mailto:joycemondza@gmail.com">Contactez moi ↗</a></span>
+    </div>
+   </div>
+  </article>
+
+  <article class="person">
+   <div class="portrait">
+    <img src="assets/img/ngoyi.png"
+         alt="Photo de Dora"
+         class="member-photo">
+</div>
+   <div class="person-body">
+    <span class="role">Développeur Back-end</span>
+    <h3>Rodrigue Exaucé NGOYI</h3>
+    <p class="contribution">Je développe et optimise les fonctionnalités côté serveur afin de garantir le bon fonctionnement des applications web. Je travaille sur la logique métier, la gestion des bases de données et le traitement des données.</p>
+    <div class="skills"><span class="skill">PHP</span><span class="skill">MySQL</span><span class="skill">JavaScript</span><span class="skill">Git & GitHub</span></div>
+    <div class="links">
+     <a class="social whatsapp" href="https://wa.me/242066099427" target="_blank" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+     <a class="social" href=" https://github.com/LeMadison7777" target="_blank" aria-label="GitHub"><i class="ri-github-line"></i></a>
+     <a class="social" href="mailto:ngoyiexauceroro@gmail.com" aria-label="E-mail">✉</a>
+     <span class="social-label"><a href="https://wa.me/242066099427">Contactez moi ↗</a></span>
+    </div>
+   </div>
+  </article>
+
+  <article class="person">
+   <div class="portrait"><div class="avatar">Gerse</div></div>
+   <div class="person-body">
+    <span class="role">Administrateur base de données</span>
+    <h3> Gerse Odicey KIANG-YOU</h3>
+    <p class="contribution">J'assure la conception, l'administration et la maintenance des bases de données, tout en optimisant les requêtes et en garantissant l'intégrité et la fiabilité des informations.</p>
+    <div class="skills"><span class="skill">MySQL</span><span class="skill">phpMyAdmin</span><span class="skill">XAMPP</span><span class="skill">Git & GitHub</span></div>
+    <div class="links">
+     <a class="social whatsapp" href="https://wa.me/242066099427" target="_blank" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+     <a class="social" href=" https://github.com/gersekiang01-creator" target="_blank" aria-label="GitHub"><i class="ri-github-line"></i></a>
+     <a class="social" href="mailto:gersekiang01@gmail.com " aria-label="E-mail">✉</a>
+     <span class="social-label"><a href="https://wa.me/242066099427">Contactez moi ↗</a></span>
+    </div>
+   </div>
+  </article>
+
+ </div>
+</section>
+
+<section class="bottom" id="contact">
+ <div class="container bottom-inner">
+  <div><div class="eyebrow">Un projet en tête ?</div><h2>Une idée, un projet ?<br>Construisons ensemble</h2></div>
+  <div class="bottom-copy">Derrière chaque profil, une personne passionnée et prête à relever de nouveaux défis. Notre équipe est à votre écoute pour échanger, répondre à vos questions et donner vie à vos idées. Contactez-nous<br><a href="#equipe">Voir les profils ↗</a></div>
+ </div>
+</section>
+</main>
+
+<footer class="footer reveal">
+    <div class="footer-container " id="footer">
+
+        <!-- Présentation -->
+        <div class="footer-col footer-about">
+            <div class="footer-logo">
+                <img src="assets/img/logo-hemip.jpg" alt="Logo HEMIP">
+                <span>HEMIP</span>
+            </div>
+
+            <p class="footer-slogan">
+                « Nous formons des professionnels qualifiés et chevronnés »
+            </p>
+
+            <button class="btn-blue">
+    <a href="hemip-equipe.html">Développeurs</a>
+    <i class="ri-arrow-right-line"></i>
+</button>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+            <h3>Contactez-nous</h3>
+
+            <ul class="footer-contact">
+                <li>
+                    <i class="ri-mail-line"></i>
+                    <a href="mailto:hemilaperceeinformation@gmail.com">
+             hemilaperceeinformation@gmail.com
+                    </a>
+                </li>
+
+                <li>
+                    <i class="ri-phone-line"></i>
+                    <a href="tel:+242069149242">
+                        +242 06 914 92 42
+                    </a>
+                </li>
+
+                <li>
+                    <i class="ri-phone-line"></i>
+                    <a href="tel:+242053560677">
+                        +242 06 356 06 77
+                    </a>
+                </li>
+
+                <li>
+                    <i class="ri-whatsapp-line"></i>
+                    <a href="https://wa.me/242055865094" target="_blank">
+                        WhatsApp
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Réseaux sociaux -->
+        <div class="footer-col">
+            <h3>Suivez-nous</h3>
+
+            <p class="social-text">
+                Retrouvez HEMIP sur nos réseaux sociaux.
+            </p>
+
+            <div class="social-links">
+
+                <a href="https://vm.tiktok.com/ZS9kFSarLrbTD-96s9G/" class="social-link" aria-label="TikTok">
+                    <i class="ri-tiktok-line"></i>
+                </a>
+
+                <a href="https://www.facebook.com/hemipcongo" class="social-link" aria-label="Facebook">
+                    <i class="ri-facebook-fill"></i>
+                </a>
+
+                <a href="https://wa.me/242055865094"
+                   class="social-link"
+                   aria-label="WhatsApp"
+                   target="_blank">
+                    <i class="ri-whatsapp-line"></i>
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+</footer>
+ <script src="assets/js/main.js"></script>
+  <script src="assets/js/pwa.js" defer></script>
+
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+ 
+</body>
+</html>

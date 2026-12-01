@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- CSS GLOBAL HEMIP -->
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/hemip-theme.css">
+<!-- CSS SPÉCIFIQUE VIE ÉTUDIANTE -->
+<link rel="stylesheet" href="assets/css/vie-etudiante.css">
+     <!-- Remix Icon -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css"rel="stylesheet">
+  <!-- favicon -->
+    <link rel="icon" type="image/png" href="assets/icons/hemip-192.png">
+    <title>HEMIP - vie étudiante </title>
+    <style>
+
+.btn-blue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 5%;
+    padding: 14px 28px;
+
+    background: #2563eb;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 50px;
+
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: transform 0.25s ease,
+                background 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.btn-blue:hover {
+    transform: scale(0.94);
+    background: #1d4ed8;
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25);
+}
+
+.btn-blue:active {
+    transform: scale(0.88);
+}
+
+.btn-blue a {color: #ffffff;}
+
+    </style>
+</head>
+<body>
+
+<header class="header">
+
+    <nav class="navbar">
+
+        <!-- LOGO -->
+      <a href="#" class="logo">
+    <img src="assets/img/logo-hemip.jpg" alt="Logo HEMIP">
+    <span>HEMIP</span>
+</a>
+
+
+        <!-- BOUTON MOBILE -->
+        <button class="menu-btn" id="menu-btn">
+            <i class="ri-menu-line"></i>
+        </button>
+
+
+        <!-- MENU -->
+        <ul class="nav-list" id="nav-list">
+
+            <li>
+                <a href="index.php">Accueil</a>
+            </li>
+
+        
+
+            <!-- DROPDOWN FORMATION -->
+            <li class="dropdown">
+
+                <button class="dropdown-btn">
+                    Formation
+                    <i class="ri-arrow-down-s-line"></i>
+                </button>
+
+                <ul class="dropdown-menu">
+
+                    <!-- SOUS MENU pole technique-->
+                    <li class="submenu">
+
+                        <button class="submenu-btn">
+                            Pôle technique
+
+                            <i class="ri-arrow-right-s-line"></i>
+                        </button>
+
+                        <ul class="submenu-menu">
+                            <li><a href="GP.html">Génie Pétrolier</a></li>
+                            <li><a href="GL.html">Génie Logiciel</a></li>
+                            <li><a href="RT.html">Réseaux et Télécommunication</a></li>
+                            <li><a href="MI.html">Maintenance industrielle</a></li>
+                            <li><a href="AII.html">Automatisation et informatique industriel</a></li>
+                            
+                            
+                          
+                        </ul>
+
+                    </li>
+                    
+
+                    <!-- SOUS MENU -->
+                    <li class="submenu">
+
+                        <button class="submenu-btn">
+                            Pôle Commercial
+                            <i class="ri-arrow-right-s-line"></i>
+                        </button>
+
+                        <ul class="submenu-menu">
+                            <li><a href="DAE.html">Droit des affaires et des entreprises</a></li>
+                            <li><a href="GLT.html">Gestion Logistique et transport</a></li>
+                            <li><a href="BFA.html">Banque et Finance des assurances</a></li>
+                            <li><a href="CIT.html">Commerce international et transit</a></li>
+                           <li><a href="GFC.html">Gestion finance et comptable</a></li>       
+                         <li><a href="MRH.html">Management des Ressources Humaines</a></li> 
+                        </ul>
+
+                    </li>
+
+                </ul>
+
+            </li>
+            <li>
+                <a href="Inscription.php" onclick="afficherFormulaire()">Inscription</a>
+            </li>
+
+            <li>
+                <a href="vie-etudiante.html">Actualité</a>
+            </li>
+
+
+            <li>
+                <a href="contact.php#contact">Contact</a>
+            </li>
+ <li>
+                <a href="#"><i class="ri-admin-line"></i></a>
+            </li>
+            
+
+        </ul>
+
+    </nav>
+
+</header>
+
+    <section class="student-life" id="vie-etudiante">
+
+    <!-- INTRODUCTION -->
+    <div class="life-intro">
+
+        <span class="life-eyebrow">
+            LA VIE À HEMIP
+        </span>
+
+        <h1>
+            Apprendre,<br>
+            <span>vivre & construire.</span>
+        </h1>
+
+        <p>
+            La vie à HEMIP ne se limite pas aux salles de classe.
+            Formation, innovation, partenariats, engagement, sport
+            et moments de partage rythment la vie de notre communauté.
+        </p>
+
+    </div>
+
+
+    <!-- RECHERCHE + FILTRES -->
+    <div class="life-controls">
+
+        <div class="life-search">
+
+            <svg viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20L16.5 16.5"></path>
+            </svg>
+
+            <input
+                type="text"
+                id="activitySearch"
+                placeholder="Rechercher une activité..."
+            >
+
+        </div>
+
+
+        <div class="activity-filters">
+
+            <!-- ÉDUCATIF EN PREMIER -->
+            <button
+                class="filter-tag active"
+                data-filter="education"
+            >
+                Éducation & formation
+            </button>
+
+            <button
+                class="filter-tag"
+                data-filter="partenariat"
+            >
+                Partenariats & ouverture
+            </button>
+
+            <button
+                class="filter-tag"
+                data-filter="orientation"
+            >
+                Orientation
+            </button>
+
+            <button
+                class="filter-tag"
+                data-filter="vie"
+            >
+                Vie étudiante
+            </button>
+
+            <button
+                class="filter-tag"
+                data-filter="sport"
+            >
+                Sport
+            </button>
+
+            <button
+                class="filter-tag"
+                data-filter="all"
+            >
+                Tous
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- COMPTEUR -->
+    <div class="activity-result">
+
+        <span id="activityCount">7</span>
+        activités
+
+    </div>
+
+
+    <!-- ACTIVITÉS -->
+    <div
+        class="activities-grid"
+        id="activitiesGrid"
+    >
+
+
+        <!-- =====================================
+             ÉDUCATION & FORMATION
+        ====================================== -->
+
+
+        <!-- 01 — NOUVEAU DAAC -->
+        <article
+            class="activity-card"
+            data-category="education"
+            data-title="Nouveau DAAC Arthur Nseka Mpela"
+        >
+
+            <div class="activity-media video-media">
+
+                <video
+                    controls
+                 poster="assets/img/DAAC.png"
+                  
+                >
+                    <source
+                        src="assets/img/DAAC.mp4"
+                        type="video/mp4"
+                    >
+
+                    Votre navigateur ne supporte pas
+                    la lecture vidéo.
+                </video>
+
+                <span class="media-type">
+                    VIDÉO
+                </span>
+
+            </div>
+
+
+            <div class="activity-content">
+
+                <div class="activity-meta">
+
+                    <span class="activity-number">
+                        01
+                    </span>
+
+                    <span class="activity-tag">
+                        Éducation
+                    </span>
+
+                </div>
+
+
+                <h2>
+                    Un nouveau Directeur des Affaires Académiques
+                </h2>
+
+                <p>
+                    HEMIP accueille son nouveau Directeur des Affaires
+                    Académiques, Arthur Nseka Mpela. Découvrez son
+                    intervention et sa vision pour accompagner le
+                    développement académique de l'établissement.
+                </p>
+
+            </div>
+
+        </article>
+
+
+       <!-- 02 — SOUTENANCES -->
+        <article
+            class="activity-card"
+            data-category="education"
+            data-title="Les soutenances à HEMIP"
+        >
+
+            <div class="activity-media video-media">
+
+                <video
+                    controls
+                 poster="assets/img/soutenance.png"
+                  
+                >
+                    <source
+                        src="assets/img/soutenance.mp4"
+                        type="video/mp4"
+                    >
+
+                    Votre navigateur ne supporte pas
+                    la lecture vidéo.
+                </video>
+
+                <span class="media-type">
+                    VIDÉO
+                </span>
+
+            </div>
+
+
+            <div class="activity-content">
+
+                <div class="activity-meta">
+
+                    <span class="activity-number">
+                        02
+                    </span>
+
+                    <span class="activity-tag">
+                            Formation
+                    </span>
+
+                </div>
+
+
+                <h2>
+                   Les soutenances à HEMIP
+                </h2>
+
+                <p>
+                     Les soutenances constituent une étape importante
+                    du parcours académique. Elles permettent aux étudiants
+                    de présenter leurs travaux et de valoriser les
+                    compétences acquises au cours de leur formation.
+
+                </p>
+
+            </div>
+
+        </article>  
+
+
+        <!-- 03 — MASTER -->
+        <article
+            class="activity-card"
+            data-category="education"
+            data-title="Nouveau cycle Master à HEMIP"
+        >
+
+            <div class="activity-gallery one-image">
+
+    <img
+        src="assets/img/master.png"
+        alt="Master à HEMIP"
+    >
+
+</div>
+
+
+            <div class="activity-content">
+
+                <div class="activity-meta">
+
+                    <span class="activity-number">
+                        03
+                    </span>
+
+                    <span class="activity-tag">
+                        Formation
+                    </span>
+
+                </div>
+
+
+                <h2>
+                    Un nouveau cycle Master à HEMIP
+                </h2>
+
+                <p>
+                    HEMIP ouvre un nouveau cycle de formation Master
+                    afin d'offrir aux étudiants de nouvelles possibilités
+                    de spécialisation et de poursuivre leur parcours
+                    académique dans un environnement professionnel.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- 04 — MAINTENANCE -->
+        <article
+            class="activity-card"
+            data-category="education"
+            data-title="Travaux pratiques en atelier pour les étudiants en Maintenance"
+        >
+
+           <div class="activity-gallery">
+
+    <div class="gallery-main">
+        <img
+            src="assets/img/travaux-pratique-MI-1.jpg"
+            alt="Travaux pratiques à HEMIP"
+        >
+    </div>
+
+    <div class="gallery-secondary">
+
+        <img
+            src="assets/img/travaux-pratiques-MI-3.jpg"
+            alt="Travaux pratiques à HEMIP"
+        >
+
+        <img
+            src="assets/img/Travaux-pratique-MI-2.jpg"
+            alt="Travaux pratiques à HEMIP"
+        >
+
+    </div>
+
+    <span class="photo-count">
+        3 photos
+    </span>
+
+</div>
+
+
+            <div class="activity-content">
+
+                <div class="activity-meta">
+
+                    <span class="activity-number">
+                        04
+                    </span>
+
+                    <span class="activity-tag">
+                        Formation
+                    </span>
+
+                </div>
+
+
+                <h2>
+                    Travaux pratiques en atelier
+                </h2>
+
+                <p>
+                    Les étudiants en Maintenance développent leurs
+                    compétences à travers des travaux pratiques réalisés
+                    directement en atelier, en mettant en application
+                    les connaissances acquises en cours.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- 05 — GENIE PETROLIER -->
+        <article
+            class="activity-card"
+            data-category="education"
+            data-title="Travaux en laboratoire pour les étudiants en Génie pétrolier"
+        >
+
+            <div class="activity-gallery one-image">
+
+    <img
+        src="assets/img/classe-hemip-science.jpg"
+        alt="travaux pratique en laboratoire"
+    >
+
+</div>
+
+
+            <div class="activity-content">
+
+                <div class="activity-meta">
+
+                    <span class="activity-number">
+                        05
+                    </span>
+
+                    <span class="activity-tag">
+                        Formation
+                    </span>
+
+                </div>
+
+
+                <h2>
+                    Travaux en laboratoire
+                </h2>
+
+                <p>
+                    Les étudiants en Génie pétrolier expérimentent
+                    et mettent en pratique leurs connaissances dans
+                    les laboratoires de HEMIP.
+                </p>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- =====================================
+             PARTENARIATS & OUVERTURE
+        ====================================== -->
+
+
+        <!-- 06 — ISTA -->
+        <article
+            class="activity-card"
+            data-category="partenariat"
+            data-title="Séance de travail ISTA Kinshasa vs HEMIP Pointe-Noire"
+        >
+
+            <div class="activity-media video-media">
+
+                <video
+                    controls
+                    preload="metadata"
+                    poster="assets/img/ista-vs-hemip.png"
+                >
+                    <source
+                        src="assets/img/Collaboration-ISTA.mp4"
+                        type="video/mp4"
+                    >
+                </video>
+
+                <span class="media-type">
+                    VIDÉO
+                </span>
+
+            </div>
+
+
+            <div class="activity-content">
+
+                <div class="activity-meta">
+
+                    <span class="activity-number">
+                        06
+                    </span>
+
+                    <span class="activity-tag">
+                        Partenariat
+                    </span>
+
+                </div>
+
+
+                <h2>
+                    Séance de travail ISTA Kinshasa × HEMIP
+                </h2>
+
+                <p>
+                    Une séance de travail réunissant l'ISTA de Kinshasa
+                    et HEMIP de Pointe-Noire autour d'échanges et de
+                    perspectives de collaboration dans le domaine
+                    de l'enseignement supérieur.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- 07 — PARTENARIAT HOPITAL -->
+        <article
+            class="activity-card"
+            data-category="partenariat"
+            data-title="Signature de partenariat entre HEMIP et l'hôpital général Adolphe Sicé"
+        >
+
+            <div class="activity-media video-media">
+
+                <video
+                    controls
+                    preload="metadata"
+                    poster="assets/img/partenariat-A-CISSE.png"
+                >
+                    <source
+                        src="assets/img/partenariat-A-CISSE.mp4"
+                        type="video/mp4"
+                    >
+                </video>
+
+                <span class="media-type">
+                    VIDÉO
+                </span>
+
+            </div>
+
+
+            <div class="activity-content">
+
+                <div class="activity-meta">
+
+                    <span class="activity-number">
+                        07
+                    </span>
+
+                    <span class="activity-tag">
+                        Partenariat
+                    </span>
+
+                </div>
+
+
+                <h2>
+                    Signature de partenariat avec l'hôpital Général Adolphe Sicé
+                </h2>
+
+                <p>
+                    HEMIP renforce son ouverture professionnelle à travers
+                    la signature d'un partenariat avec l'hôpital Général
+                    Adolphe Sicé, ouvrant la voie à de nouvelles
+                    possibilités de collaboration.
+                </p>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- =====================================
+             ORIENTATION
+        ====================================== -->
+
+
+        <!-- 08 -->
+        <article
+            class="activity-card"
+            data-category="orientation"
+            data-title="HEMIP engagé pour l'orientation des nouveaux bacheliers"
+        >
+
+<div class="activity-gallery two-images">
+
+    <div class="gallery-main">
+
+        <img
+            src="assets/img/orientation-hemip-1.jpg"
+            alt="orientation à HEMIP"
+        >
+
+    </div>
+
+    <div class="gallery-secondary">
+
+        <img
+            src="assets/img/orientation-hemip-2.jpg"
+            alt="orientation à HEMIP"
+        >
+
+    </div>
+
+    <span class="photo-count">
+        2 photos
+    </span>
+
+</div>
+
+
+            <div class="activity-content">
+
+                <div class="activity-meta">
+
+                    <span class="activity-number">
+                        08
+                    </span>
+
+                    <span class="activity-tag">
+                        Orientation
+                    </span>
+
+                </div>
+
+
+                <h2>
+                    HEMIP engagé pour l'orientation des nouveaux bacheliers
+                </h2>
+
+                <p>
+                    HEMIP accompagne les nouveaux bacheliers dans leur
+                    orientation en leur permettant de découvrir les
+                    formations, les parcours et les opportunités
+                    professionnelles qui correspondent à leurs ambitions.
+                </p>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- =====================================
+             VIE ÉTUDIANTE
+        ====================================== -->
+
+
+        <!-- 09 -->
+        <article
+            class="activity-card"
+            data-category="vie"
+            data-title="Les excursions à HEMIP"
+        >
+
+           <div class="activity-gallery">
+
+    <div class="gallery-main">
+        <img
+            src="assets/img/excursion-1.jpg"
+            alt="Excursion à HEMIP"
+        >
+    </div>
+
+    <div class="gallery-secondary">
+
+        <img
+            src="assets/img/excursion-2.jpg"
+            alt="Excursion à HEMIP"
+        >
+
+        <img
+            src="assets/img/excursion-3.jpg"
+            alt="Excursion à HEMIP"
+        >
+        <img
+            src="assets/img/excursion-4.jpg"
+            alt="Excursion à HEMIP"
+        >
+        <img
+            src="assets/img/excursion-5.jpg"
+            alt="Excursion à HEMIP"
+        >
+
+    </div>
+
+    <span class="photo-count">
+        5 photos
+    </span>
+
+</div>
+
+
+            <div class="activity-content">
+
+                <div class="activity-meta">
+
+                    <span class="activity-number">
+                        09
+                    </span>
+
+                    <span class="activity-tag">
+                        Vie étudiante
+                    </span>
+
+                </div>
+
+
+                <h2>
+                    Les excursions à HEMIP
+                </h2>
+
+                <p>
+                    Des moments de découverte, de partage et de
+                    convivialité permettant aux étudiants de vivre
+                    des expériences en dehors du cadre académique.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- 10 -->
+        <article
+            class="activity-card"
+            data-category="vie"
+            data-title="Célébration de la fête de la femme à HEMIP"
+        >
+
+          <div class="activity-gallery">
+
+    <div class="gallery-main">
+        <img
+            src="assets/img/8-mars-1.jpg"
+            alt="8 mars à HEMIP"
+        >
+    </div>
+
+    <div class="gallery-secondary">
+
+        <img
+            src="assets/img/8-mars-2.jpg"
+            alt="8 mars à HEMIP"
+        >
+
+        <img
+            src="assets/img/8-mars-3.jpg"
+            alt="8 mars à HEMIP"
+        >
+
+    </div>
+
+    <span class="photo-count">
+        3 photos
+    </span>
+
+</div>
+
+            <div class="activity-content">
+
+                <div class="activity-meta">
+
+                    <span class="activity-number">
+                        10
+                    </span>
+
+                    <span class="activity-tag">
+                        Vie étudiante
+                    </span>
+
+                </div>
+
+
+                <h2>
+                    Célébration de la fête de la femme
+                </h2>
+
+                <p>
+                    Une journée de partage et de convivialité consacrée
+                    à la célébration de la femme au sein de la communauté HEMIP.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- 11 -->
+        <article
+            class="activity-card"
+            data-category="vie"
+            data-title="Journée fraîcheur à HEMIP"
+        >
+
+          <div class="activity-gallery">
+
+    <div class="gallery-main">
+        <img
+            src="assets/img/journée-fraicheur-1.jpg"
+            alt="Journée fraîcheur à HEMIP"
+        >
+    </div>
+
+    <div class="gallery-secondary">
+
+        <img
+            src="assets/img/journée-fraicheur-2.jpg"
+            alt="Journée fraîcheur à HEMIP"
+        >
+
+        <img
+            src="assets/img/journée-fraicheur-3.jpg"
+            alt="Journée fraîcheur à HEMIP"
+        >
+        <img
+            src="assets/img/journée-fraicheur-4.jpg"
+            alt="Journée fraîcheur à HEMIP"
+        >
+        <img
+            src="assets/img/journée-fraicheur-5.jpg"
+            alt="Journée fraîcheur à HEMIP"
+        >
+
+    </div>
+
+    <span class="photo-count">
+        5 photos
+    </span>
+
+</div>
+
+
+            <div class="activity-content">
+
+                <div class="activity-meta">
+
+                    <span class="activity-number">
+                        11
+                    </span>
+
+                    <span class="activity-tag">
+                        Vie étudiante
+                    </span>
+
+                </div>
+
+
+                <h2>
+                    Journée fraîcheur à HEMIP
+                </h2>
+
+                <p>
+                    Une journée placée sous le signe de la détente,
+                    du partage et de la convivialité entre les membres
+                    de la communauté HEMIP.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- 12 -->
+        <article
+            class="activity-card"
+            data-category="vie"
+            data-title="Jour de mariage des membres HEMIP"
+        >
+<div class="activity-gallery two-images">
+
+    <div class="gallery-main">
+
+        <img
+            src="assets/img/maraige-1.jpg"
+            alt="Jour de mariage des membres HEMIP"
+        >
+
+    </div>
+
+    <div class="gallery-secondary">
+
+        <img
+            src="assets/img/maraige-2.jpg"
+            alt="Jour de mariage des membres HEMIP"
+        >
+
+    </div>
+
+    <span class="photo-count">
+        2 photos
+    </span>
+
+</div>
+
+
+            <div class="activity-content">
+
+                <div class="activity-meta">
+
+                    <span class="activity-number">
+                        12
+                    </span>
+
+                    <span class="activity-tag">
+                        Vie étudiante
+                    </span>
+
+                </div>
+
+
+                <h2>
+                    Les moments importants de notre communauté
+                </h2>
+
+                <p>
+                    HEMIP partage également les moments importants
+                    de la vie de ses membres dans un esprit de
+                    proximité, de solidarité et de convivialité.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- 13 -->
+        <article
+            class="activity-card"
+            data-category="vie"
+            data-title="Course pour le poste de Président des Étudiants"
+        >
+
+          <div class="activity-gallery">
+
+    <div class="gallery-main">
+        <img
+            src="assets/img/election-1.jpg"
+            alt="Election BDE à HEMIP"
+        >
+    </div>
+
+    <div class="gallery-secondary">
+
+        <img
+            src="assets/img/election-2.jpg"
+            alt="Election BDE à HEMIP"
+        >
+
+        <img
+            src="assets/img/election-3.jpg"
+            alt="Election BDE à HEMIP"
+        >
+
+    </div>
+
+    <span class="photo-count">
+        3 photos
+    </span>
+
+</div>
+
+
+            <div class="activity-content">
+
+                <div class="activity-meta">
+
+                    <span class="activity-number">
+                        13
+                    </span>
+
+                    <span class="activity-tag">
+                        Vie étudiante
+                    </span>
+
+                </div>
+
+
+                <h2>
+                    Course pour le poste de Président des Étudiants
+                </h2>
+
+                <p>
+                    Un moment important de la vie étudiante qui permet
+                    aux étudiants de participer activement à la
+                    représentation et à la vie de leur établissement.
+                </p>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- =====================================
+             SPORT
+        ====================================== -->
+
+
+        <!-- 14 -->
+       <article
+            class="activity-card"
+            data-category="sport"
+            data-title="Marche sportive à HEMIP"
+        >
+
+            <div class="activity-media video-media">
+
+                <video
+                    controls
+                    preload="metadata"
+                  
+                >
+                    <source
+                        src="assets/img/marche-sportive.mp4"
+                        type="video/mp4"
+                    >
+                </video>
+
+                <span class="media-type">
+                    VIDÉO
+                </span>
+
+            </div>
+
+
+            <div class="activity-content">
+
+                <div class="activity-meta">
+
+                    <span class="activity-number">
+                        14
+                    </span>
+
+                    <span class="activity-tag">
+                   Sport
+                    </span>
+
+                </div>
+
+
+                <h2>
+                    Marche sportive à HEMIP
+                </h2>
+
+                <p>
+                      Une activité sportive favorisant le bien-être,
+                    la cohésion et l'esprit d'équipe au sein de
+                    la communauté étudiante.
+
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- 15 -->
+        <article
+            class="activity-card"
+            data-category="sport"
+            data-title="Jour de match HEMIP"
+        >
+
+            <div class="activity-gallery">
+
+    <div class="gallery-main">
+        <img
+            src="assets/img/foot-1.jpg"
+            alt="Jour de match HEMIPP"
+        >
+    </div>
+
+    <div class="gallery-secondary">
+
+        <img
+            src="assets/img/foot-2.jpg"
+            alt="Jour de match HEMIP"
+        >
+
+        <img
+            src="assets/img/foot-3.jpg"
+            alt="Jour de match HEMIP"
+        >
+
+    </div>
+
+    <span class="photo-count">
+        3 photos
+    </span>
+
+</div>
+
+
+            <div class="activity-content">
+
+                <div class="activity-meta">
+
+                    <span class="activity-number">
+                        15
+                    </span>
+
+                    <span class="activity-tag">
+                        Sport
+                    </span>
+
+                </div>
+
+
+                <h2>
+                    Jour de match HEMIP
+                </h2>
+
+                <p>
+                    Les rencontres sportives permettent aux étudiants
+                    de représenter HEMIP, de développer leur esprit
+                    d'équipe et de partager des moments de compétition.
+                </p>
+
+            </div>
+
+        </article>
+
+
+    </div>
+
+
+    <!-- AUCUN RÉSULTAT -->
+
+    <div
+        class="no-results"
+        id="noResults"
+    >
+
+        <div>⌕</div>
+
+        <h3>
+            Aucune activité trouvée
+        </h3>
+
+        <p>
+            Essayez une autre recherche ou sélectionnez une autre catégorie.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<div
+    class="activity-lightbox"
+    id="activityLightbox"
+>
+
+    <button
+        class="lightbox-close"
+        id="lightboxClose"
+        aria-label="Fermer"
+    >
+        ×
+    </button>
+
+
+    <button
+        class="lightbox-prev"
+        id="lightboxPrev"
+        aria-label="Photo précédente"
+    >
+        ‹
+    </button>
+
+
+    <div class="lightbox-content">
+
+        <img
+            id="lightboxImage"
+            src=""
+            alt=""
+        >
+
+        <div class="lightbox-info">
+
+            <span id="lightboxTitle"></span>
+
+            <span id="lightboxCounter"></span>
+
+        </div>
+
+    </div>
+
+
+    <button
+        class="lightbox-next"
+        id="lightboxNext"
+        aria-label="Photo suivante"
+    >
+        ›
+    </button>
+
+</div>
+
+
+<footer class="footer reveal">
+    <div class="footer-container " id="footer">
+
+        <!-- Présentation -->
+        <div class="footer-col footer-about">
+            <div class="footer-logo">
+                <img src="assets/img/logo-hemip.jpg" alt="Logo HEMIP">
+                <span>HEMIP</span>
+
+            
+            </div>
+
+            <p class="footer-slogan">
+                « Nous formons des professionnels qualifiés et chevronnés »
+            </p>
+
+        
+<button class="btn-blue">
+    <a href="hemip-equipe.html">Développeurs</a>
+    <i class="ri-arrow-right-line"></i>
+</button>
+
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+            <h3>Contactez-nous</h3>
+
+            <ul class="footer-contact">
+                <li>
+                    <i class="ri-mail-line"></i>
+                    <a href="mailto:hemilaperceeinformation@gmail.com">
+             hemilaperceeinformation@gmail.com
+                    </a>
+                </li>
+
+                <li>
+                    <i class="ri-phone-line"></i>
+                    <a href="tel:+242069149242">
+                        +242 06 914 92 42
+                    </a>
+                </li>
+
+                <li>
+                    <i class="ri-phone-line"></i>
+                    <a href="tel:+242053560677">
+                        +242 06 356 06 77
+                    </a>
+                </li>
+
+                <li>
+                    <i class="ri-whatsapp-line"></i>
+                    <a href="https://wa.me/242055865094" target="_blank">
+                        WhatsApp
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Réseaux sociaux -->
+        <div class="footer-col">
+            <h3>Suivez-nous</h3>
+
+            <p class="social-text">
+                Retrouvez HEMIP sur nos réseaux sociaux.
+            </p>
+
+            <div class="social-links">
+
+                <a href="https://vm.tiktok.com/ZS9kFSarLrbTD-96s9G/" class="social-link" aria-label="TikTok">
+                    <i class="ri-tiktok-line"></i>
+                </a>
+
+                <a href="https://www.facebook.com/hemipcongo" class="social-link" aria-label="Facebook">
+                    <i class="ri-facebook-fill"></i>
+                </a>
+
+                <a href="https://wa.me/242055865094"
+                   class="social-link"
+                   aria-label="WhatsApp"
+                   target="_blank">
+                    <i class="ri-whatsapp-line"></i>
+                </a>
+                                                         
+            </div>
+        </div>
+
+    </div>
+
+
+<script src="assets/js/main.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+    const cards =
+        document.querySelectorAll(".activity-card");
+
+    const filters =
+        document.querySelectorAll(".filter-tag");
+
+    const searchInput =
+        document.getElementById("activitySearch");
+
+    const countElement =
+        document.getElementById("activityCount");
+
+    const noResults =
+        document.getElementById("noResults");
+
+
+    let currentFilter = "education";
+
+
+    /* ================================
+       FILTRAGE
+    ================================= */
+
+    function filterActivities() {
+
+        const search =
+            searchInput.value
+            .toLowerCase()
+            .trim();
+
+
+        let visibleCount = 0;
+
+
+        cards.forEach(card => {
+
+            const category =
+                card.dataset.category;
+
+            const title =
+                card.dataset.title
+                .toLowerCase();
+
+
+            const description =
+                card.querySelector("p")
+                ?.textContent
+                .toLowerCase() || "";
+
+
+            const categoryMatch =
+                currentFilter === "all" ||
+                category === currentFilter;
+
+
+            const searchMatch =
+                title.includes(search) ||
+                description.includes(search);
+
+
+            if (
+                categoryMatch &&
+                searchMatch
+            ) {
+
+                card.style.display = "";
+
+                visibleCount++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+
+        countElement.textContent =
+            visibleCount;
+
+
+        if (visibleCount === 0) {
+
+            noResults.classList.add("show");
+
+        } else {
+
+            noResults.classList.remove("show");
+
+        }
+
+    }
+
+
+    /* ================================
+       FILTRES
+    ================================= */
+
+    filters.forEach(button => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                filters.forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+
+                button.classList.add("active");
+
+
+                currentFilter =
+                    button.dataset.filter;
+
+
+                filterActivities();
+
+            }
+        );
+
+    });
+
+
+    /* ================================
+       RECHERCHE
+    ================================= */
+
+    searchInput.addEventListener(
+        "input",
+        filterActivities
+    );
+
+
+    /* ================================
+       INITIALISATION
+    ================================= */
+
+    filterActivities();
+
+
+    /* =========================================
+   GALERIES + LIGHTBOX
+========================================= */
+
+const lightbox =
+    document.getElementById("activityLightbox");
+
+const lightboxImage =
+    document.getElementById("lightboxImage");
+
+const lightboxTitle =
+    document.getElementById("lightboxTitle");
+
+const lightboxCounter =
+    document.getElementById("lightboxCounter");
+
+const lightboxClose =
+    document.getElementById("lightboxClose");
+
+const lightboxPrev =
+    document.getElementById("lightboxPrev");
+
+const lightboxNext =
+    document.getElementById("lightboxNext");
+
+
+let currentGallery = [];
+
+let currentIndex = 0;
+
+
+/* =========================================
+   CLIQUER SUR UNE PHOTO
+========================================= */
+
+document
+    .querySelectorAll(
+        ".activity-gallery img"
+    )
+    .forEach(image => {
+
+        image.addEventListener(
+            "click",
+            () => {
+
+                const card =
+                    image.closest(".activity-card");
+
+
+                /*
+                 * On récupère toutes les images
+                 * de CETTE activité uniquement.
+                 */
+
+                currentGallery =
+                    Array.from(
+                        card.querySelectorAll(
+                            ".activity-gallery img"
+                        )
+                    );
+
+
+                currentIndex =
+                    currentGallery.indexOf(image);
+
+
+                lightboxTitle.textContent =
+                    card.querySelector("h2").textContent;
+
+
+                updateLightbox();
+
+
+                lightbox.classList.add("open");
+
+
+                document.body.style.overflow =
+                    "hidden";
+
+            }
+        );
+
+    });
+
+
+/* =========================================
+   AFFICHER L'IMAGE
+========================================= */
+
+function updateLightbox() {
+
+    if (!currentGallery.length) {
+        return;
+    }
+
+
+    const image =
+        currentGallery[currentIndex];
+
+
+    lightboxImage.src =
+        image.src;
+
+
+    lightboxImage.alt =
+        image.alt;
+
+
+    lightboxCounter.textContent =
+        `${currentIndex + 1} / ${currentGallery.length}`;
+
+}
+
+
+/* =========================================
+   PHOTO SUIVANTE
+========================================= */
+
+lightboxNext.addEventListener(
+    "click",
+    () => {
+
+        currentIndex++;
+
+        if (
+            currentIndex >=
+            currentGallery.length
+        ) {
+
+            currentIndex = 0;
+
+        }
+
+        updateLightbox();
+
+    }
+);
+
+
+/* =========================================
+   PHOTO PRÉCÉDENTE
+========================================= */
+
+lightboxPrev.addEventListener(
+    "click",
+    () => {
+
+        currentIndex--;
+
+        if (currentIndex < 0) {
+
+            currentIndex =
+                currentGallery.length - 1;
+
+        }
+
+        updateLightbox();
+
+    }
+);
+
+
+/* =========================================
+   FERMER
+========================================= */
+
+function closeLightbox() {
+
+    lightbox.classList.remove("open");
+
+    document.body.style.overflow = "";
+
+}
+
+
+lightboxClose.addEventListener(
+    "click",
+    closeLightbox
+);
+
+
+/* =========================================
+   CLIQUER À CÔTÉ
+========================================= */
+
+lightbox.addEventListener(
+    "click",
+    event => {
+
+        if (
+            event.target === lightbox
+        ) {
+
+            closeLightbox();
+
+        }
+
+    }
+);
+
+
+/* =========================================
+   CLAVIER
+========================================= */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            !lightbox.classList.contains("open")
+        ) {
+            return;
+        }
+
+
+        if (event.key === "Escape") {
+
+            closeLightbox();
+
+        }
+
+
+        if (event.key === "ArrowRight") {
+
+            lightboxNext.click();
+
+        }
+
+
+        if (event.key === "ArrowLeft") {
+
+            lightboxPrev.click();
+
+        }
+
+    }
+);
+
+
+});
+</script>
+</body>
+</html>

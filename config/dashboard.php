@@ -385,7 +385,7 @@ $notifications = historique_lire(
 
     </style>
     
-   <!-- favicon -->
+     <!-- favicon -->
     <link rel="icon" type="image/png" href="assets/icons/hemip-192.png">
   <link rel="stylesheet" href="assets/css/hemip-theme.css">
 </head>
@@ -425,11 +425,11 @@ $notifications = historique_lire(
                 Préinscriptions
             </a>
             <a href="#" id="menuProfesseur">
-                <i class="ri-graduation-cap-line"></i>
+                <i class="ri-user-2-fill"></i>
                 Professeurs
             </a>
             <a href="#" id="menuEmploie-du-temps">
-                <i class="ri-graduation-cap-line"></i>
+              <i class="ri-calendar-schedule-line"></i>
                Emploie du temps
             </a>
 

@@ -32,6 +32,40 @@ $adminConnecte = isset($_SESSION['admin_connecte']) && $_SESSION['admin_connecte
 .staff{padding:17px;border:1px solid var(--hemip-primary-soft);border-radius:16px;background:var(--hemip-bg)}
 .staff strong{display:block;color:var(--hemip-text);margin-bottom:4px}.staff span{font-size:.9rem;color:var(--hemip-muted)}
 @media(max-width:800px){.about-grid,.about-list,.staff-grid{grid-template-columns:1fr}.about-wrap{padding:55px 18px}}
+.btn-blue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 5%;
+    padding: 14px 28px;
+
+    background: #2563eb;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 50px;
+
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: transform 0.25s ease,
+                background 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.btn-blue:hover {
+    transform: scale(0.94);
+    background: #1d4ed8;
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25);
+}
+
+.btn-blue:active {
+    transform: scale(0.88);
+}
+
+.btn-blue a {color: #ffffff;}
 </style>
     <meta name="theme-color" content="#1094d7">
     <meta name="application-name" content="HEMIP">
@@ -57,7 +91,7 @@ $adminConnecte = isset($_SESSION['admin_connecte']) && $_SESSION['admin_connecte
 <li><a href="DAE.html">Droit des Affaires et des Entreprises</a></li><li><a href="GLT.html">Gestion Logistique et Transport</a></li><li><a href="BFA.html">Banque et Finance des Assurances</a></li><li><a href="CIT.html">Commerce International et Transit</a></li><li><a href="GFC.html">Gestion Finance et Comptable</a></li><li><a href="MRH.html">Management des Ressources Humaines</a></li></ul></li>
 </ul></li>
 <li><a href="inscription.php">Inscription</a></li>
-<li><a href="actualite.php">Actualité</a></li>
+<li><a href="vie-etudiante.html">Actualité</a></li>
 <li><a href="contact.php#contact">Contact</a></li>
             <li><a href="faq.php">FAQ</a></li>
 <li><a href="a-propos.php" class="active">À propos</a></li>
@@ -84,7 +118,11 @@ $adminConnecte = isset($_SESSION['admin_connecte']) && $_SESSION['admin_connecte
 <div class="about-card" style="margin-top:22px"><strong>Estimation du personnel :</strong> 10 administratifs et 82 enseignants.</div>
 </section>
 </main>
-<footer class="footer"><div class="footer-container"><div class="footer-col footer-about"><div class="footer-logo"><img src="assets/img/logo-hemip.jpg" alt="Logo HEMIP"><span>HEMIP</span></div><p class="footer-slogan">« Nous formons des professionnels qualifiés et chevronnés »</p></div><div class="footer-col"><h3>Contactez-nous</h3><ul class="footer-contact"><li><i class="ri-mail-line"></i><a href="mailto:hemilaperceeinformation@gmail.com">hemilaperceeinformation@gmail.com</a></li><li><i class="ri-phone-line"></i><a href="tel:+242069149242">+242 06 914 92 42</a></li><li><i class="ri-phone-line"></i><a href="tel:+242053560677">+242 06 356 06 77</a></li></ul></div></div><div class="footer-bottom"><p>© 2026 HEMIP. Tous droits réservés.</p><p>Haute École de Management et d’Ingénierie la Percée</p></div></footer>
+<footer class="footer"><div class="footer-container"><div class="footer-col footer-about"><div class="footer-logo"><img src="assets/img/logo-hemip.jpg" alt="Logo HEMIP"><span>HEMIP</span></div><p class="footer-slogan">« Nous formons des professionnels qualifiés et chevronnés »</p>         
+<button class="btn-blue">
+    <a href="hemip-equipe.html">Développeurs</a>
+    <i class="ri-arrow-right-line"></i>
+</button></div><div class="footer-col"><h3>Contactez-nous</h3><ul class="footer-contact"><li><i class="ri-mail-line"></i><a href="mailto:hemilaperceeinformation@gmail.com">hemilaperceeinformation@gmail.com</a></li><li><i class="ri-phone-line"></i><a href="tel:+242069149242">+242 06 914 92 42</a></li><li><i class="ri-phone-line"></i><a href="tel:+242053560677">+242 06 356 06 77</a></li></ul></div></div><div class="footer-bottom"><p>© 2026 HEMIP. Tous droits réservés.</p><p>Haute École de Management et d’Ingénierie la Percée</p></div></footer>
 <script src="assets/js/main.js"></script>
   <script src="assets/js/pwa.js" defer></script>
 </body></html>

@@ -37,6 +37,44 @@ $adminConnecte = isset($_SESSION['admin_connecte'])
     <link rel="stylesheet" href="assets/css/pwa.css">
     <link rel="stylesheet" href="assets/css/home-sections.css">
   <link rel="stylesheet" href="assets/css/hemip-theme.css">
+ <style>
+
+.btn-blue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 5%;
+    padding: 14px 28px;
+
+    background: #2563eb;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 50px;
+
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: transform 0.25s ease,
+                background 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.btn-blue:hover {
+    transform: scale(0.94);
+    background: #1d4ed8;
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25);
+}
+
+.btn-blue:active {
+    transform: scale(0.88);
+}
+
+.btn-blue a {color: #ffffff;}
+
+    </style>
 </head>
 
 <body>
@@ -129,7 +167,7 @@ $adminConnecte = isset($_SESSION['admin_connecte'])
 
 
             <li>
-                <a href="actualite.php">Actualité</a>
+                <a href="vie-etudiante.html">Actualité</a>
             </li>
 
 
@@ -520,6 +558,11 @@ $adminConnecte = isset($_SESSION['admin_connecte'])
             <p class="footer-slogan">
                 « Nous formons des professionnels qualifiés et chevronnés »
             </p>
+
+            <button class="btn-blue">
+    <a href="hemip-equipe.html">Développeurs</a>
+    <i class="ri-arrow-right-line"></i>
+</button>
         </div>
 
         <!-- Contact -->
