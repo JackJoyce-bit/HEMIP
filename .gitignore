@@ -4,3 +4,6 @@ config/storage/
 # Réglages SMTP réels et journal des e-mails : locaux, jamais versionnés
 config/config-mail.local.php
 config/logs/
+
+# Dépendances de build des animations 3D
+src-3d/node_modules/

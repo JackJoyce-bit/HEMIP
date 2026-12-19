@@ -15,6 +15,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script>document.documentElement.classList.add('js-motion');setTimeout(function(){document.documentElement.classList.add('motion-ready')},3500);</script>
 
     <!-- Remix Icon -->
     <link
@@ -43,6 +44,9 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/hemip-192.png">
     
     <link rel="stylesheet" href="<?= asset('assets/css/responsive.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/dm-sans.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/playfair.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/css/hemip-motion.css') ?>">
 
     <style>
         /* « Pourquoi choisir HEMIP » : titre à gauche, cartes pleine largeur, puis images */
@@ -419,6 +423,41 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
         
         
         
+     <!-- ================= L'EXCELLENCE HEMIP (scène 3D pilotée par le scroll) ================= -->
+        <section class="showcase" id="excellence" data-showcase aria-labelledby="showcase-title">
+            <div class="showcase-stage">
+                <canvas class="showcase-canvas" aria-hidden="true"></canvas>
+                <div class="showcase-copy">
+                    <p class="showcase-kicker">L’excellence HEMIP</p>
+                    <h2 id="showcase-title">Là où le <em>management</em> rencontre l’<em>ingénierie</em>.</h2>
+                    <ol class="showcase-steps">
+                        <li class="showcase-step">
+                            <span class="step-num" aria-hidden="true">01</span>
+                            <div>
+                                <h3>Piloter</h3>
+                                <p>Gestion, finance, ressources humaines, droit des affaires, commerce international et logistique : des cursus pour diriger demain.</p>
+                            </div>
+                        </li>
+                        <li class="showcase-step">
+                            <span class="step-num" aria-hidden="true">02</span>
+                            <div>
+                                <h3>Concevoir</h3>
+                                <p>Génie logiciel, réseaux, électrotechnique, automatisation, maintenance et génie pétrolier : des filières tournées vers l’industrie.</p>
+                            </div>
+                        </li>
+                        <li class="showcase-step">
+                            <span class="step-num" aria-hidden="true">03</span>
+                            <div>
+                                <h3>Pratiquer</h3>
+                                <p>Laboratoires, ateliers et stages dans des entreprises partenaires : on manipule, on essaie, on recommence.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+                <div class="showcase-meter" aria-hidden="true"><span></span></div>
+            </div>
+        </section>
+
      <!-- section POURQUOI CHOISIR HEMIP-->  
       
         <section class="container_pourquoi" id="ecole">
@@ -753,5 +792,6 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
   <script src="<?= asset('assets/js/marquee.js') ?>" defer></script>
 
   <script src="<?= asset('assets/js/pwa.js') ?>" defer></script>
+  <script type="module" src="<?= asset('assets/js/3d/motion.js') ?>"></script>
 </body>
 </html>

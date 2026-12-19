@@ -228,6 +228,7 @@ try {
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
   >
+    <script>document.documentElement.classList.add('js-motion');setTimeout(function(){document.documentElement.classList.add('motion-ready')},3500);</script>
 
   <title>Actualités | HEMIP</title>
 
@@ -437,6 +438,9 @@ try {
     <link rel="stylesheet" href="<?= asset('assets/css/pwa.css') ?>">
   <link rel="stylesheet" href="<?= asset('assets/css/hemip-theme.css') ?>">
     <link rel="stylesheet" href="<?= asset('assets/css/responsive.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/dm-sans.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/playfair.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/css/hemip-motion.css') ?>">
 </head>
 
 <body>
@@ -1548,6 +1552,7 @@ document
 </script>
 
 <script src="<?= asset('assets/js/pwa.js') ?>" defer></script>
+<script type="module" src="<?= asset('assets/js/3d/motion.js') ?>"></script>
 
 </body>
 

@@ -26,6 +26,7 @@ $message = "";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script>document.documentElement.classList.add('js-motion');setTimeout(function(){document.documentElement.classList.add('motion-ready')},3500);</script>
     <meta name="description" content="Découvrir l’essai de valorisation des os de bétail présenté dans le dossier de HEMIP.">
     <meta name="theme-color" content="#1094d7">
     <meta name="application-name" content="HEMIP">
@@ -43,6 +44,9 @@ $message = "";
     <title>Nos réalisations | HEMIP</title>
   <link rel="stylesheet" href="<?= asset('assets/css/hemip-theme.css') ?>">
     <link rel="stylesheet" href="<?= asset('assets/css/responsive.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/dm-sans.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/playfair.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/css/hemip-motion.css') ?>">
     <style>
         /* Augmentation de la taille du texte */
         .achievement-wrap p, .achievement-wrap h3, .achievement-wrap h2 {
@@ -335,5 +339,6 @@ $message = "";
 </footer>
 <script src="<?= asset('assets/js/main.js') ?>"></script>
 <script src="<?= asset('assets/js/pwa.js') ?>" defer></script>
+<script type="module" src="<?= asset('assets/js/3d/motion.js') ?>"></script>
 </body>
 </html>

@@ -1,0 +1,17 @@
+{
+  "name": "hemip-3d",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sources des animations Three.js et GSAP du site HEMIP. Le build écrit dans config/assets/js/3d/.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
