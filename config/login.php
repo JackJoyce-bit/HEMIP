@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['etudiant_prenom'] = $etudiant['prenom'];
                 $_SESSION['etudiant_email'] = $etudiant['email'];
                 $_SESSION['etudiant_matricule'] = $etudiant['matricule_ancien'];
-                header('Location: etudiant.php');
+                header('Location: mon-profil.php');
                 exit;
             }
         }
@@ -177,31 +177,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         /* ===== Onglets Étudiant / Administrateur ===== */
+        .login__subtitle {
+            color: #737b87;
+            margin: -.5rem 0 1.5rem;
+            line-height: 1.5;
+        }
+
         .login__tabs {
-            display: flex;
-            gap: .5rem;
-            margin-bottom: 1.75rem;
-            padding: .3rem;
-            border-radius: .75rem;
-            background: rgba(255, 255, 255, .12);
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: .55rem;
+            margin-bottom: 1.7rem;
         }
 
         .login__tab {
-            flex: 1;
-            padding: .7rem .5rem;
-            border: 0;
-            border-radius: .55rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .45rem;
+            min-height: 48px;
+            padding: .7rem .45rem;
+            border: 1px solid rgba(16, 148, 215, .22);
+            border-radius: 10px;
             background: transparent;
             color: inherit;
             font: inherit;
-            font-weight: 600;
+            font-size: .88rem;
             cursor: pointer;
-            transition: background .25s, color .25s;
+            transition: .2s ease;
         }
 
+        .login__tab i { font-size: 1.15rem; }
+
+        .login__tab:hover,
         .login__tab.active {
-            background: #1094d7;
-            color: #fff;
+            color: #1094d7;
+            border-color: #1094d7;
+            background: rgba(16, 148, 215, .08);
         }
 
         .login__form[hidden] { display: none; }
@@ -383,7 +395,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <section class="login">
     <div class="login__content">
         <div>
-            <h2 class="login__title"> Connectez vous ici </h2>
+            <h2 class="login__title">Bienvenue sur votre espace HEMIP</h2>
+            <p class="login__subtitle">Sélectionnez votre profil pour vous connecter.</p>
 
             <!-- Onglets : même principe que « Se réinscrire / S'inscrire » -->
             <div class="login__tabs" role="tablist">
@@ -391,19 +404,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         class="login__tab<?= $typeConnexion === 'etudiant' ? ' active' : '' ?>"
                         aria-selected="<?= $typeConnexion === 'etudiant' ? 'true' : 'false' ?>"
                         aria-controls="form-etudiant">
-                    Étudiant
+                    <i class="ri-graduation-cap-line"></i><span>Étudiant</span>
                 </button>
                 <button type="button" role="tab" id="tab-enseignant"
                         class="login__tab<?= $typeConnexion === 'enseignant' ? ' active' : '' ?>"
                         aria-selected="<?= $typeConnexion === 'enseignant' ? 'true' : 'false' ?>"
                         aria-controls="form-enseignant">
-                    Enseignant
+                    <i class="ri-user-star-line"></i><span>Professeur</span>
                 </button>
                 <button type="button" role="tab" id="tab-admin"
                         class="login__tab<?= $typeConnexion === 'admin' ? ' active' : '' ?>"
                         aria-selected="<?= $typeConnexion === 'admin' ? 'true' : 'false' ?>"
                         aria-controls="form-admin">
-                    Administrateur
+                    <i class="ri-shield-user-line"></i><span>Admin</span>
                 </button>
             </div>
 

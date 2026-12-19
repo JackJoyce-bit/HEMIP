@@ -74,51 +74,149 @@ $liste = $connexion->query(
      GROUP BY e.id_enseignant, e.nom, e.prenom, e.email, e.telephone, e.actif, e.force_changement_mdp, e.date_creation
      ORDER BY e.actif DESC, e.nom, e.prenom'
 )->fetchAll(PDO::FETCH_ASSOC);
+
+// Classes affectées à chaque enseignant (lecture seule : les affectations se gèrent côté SAC).
+$classesParEnseignant = [];
+$classes = $connexion->query(
+    'SELECT DISTINCT a.id_enseignant, c.niveau, f.nomFiliere
+     FROM affectation_enseignant a
+     INNER JOIN classe_pedagogique c ON c.id_classe = a.id_classe
+     LEFT JOIN filiere f ON f.idFiliere = c.id_filiere
+     WHERE a.active = 1
+     ORDER BY c.niveau, f.nomFiliere'
+)->fetchAll(PDO::FETCH_ASSOC);
+foreach ($classes as $classe) {
+    $classesParEnseignant[(int) $classe['id_enseignant']][] = $classe['niveau'] . ' · ' . ($classe['nomFiliere'] ?? '—');
+}
+
+$nbActifs = count(array_filter($liste, static fn(array $e): bool => (int) $e['actif'] === 1));
 ?>
 <!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Comptes enseignants | HEMIP</title>
-  <link rel="stylesheet" href="assets/css/hemip-theme.css"><link rel="stylesheet" href="assets/css/espace-pedagogique.css"><link rel="stylesheet" href="assets/vendor/remixicon/remixicon.css">
+  <title>Gestion des professeurs | HEMIP</title>
+  <link rel="stylesheet" href="assets/vendor/remixicon/remixicon.css">
+  <link rel="stylesheet" href="assets/css/gestion-admin.css">
+  <link rel="icon" type="image/png" href="assets/icons/hemip-192.png">
 </head>
 <body>
-<header class="pedag-topbar"><a class="pedag-brand" href="dashboard.php"><img src="assets/img/logo-hemip.jpg" alt="">HEMIP · SuperAdmin</a><nav class="pedag-nav" aria-label="Navigation"><a href="dashboard.php">Tableau de bord</a><a href="administrateurs.php">Administrateurs</a><a href="enseignants.php" aria-current="page">Enseignants</a></nav><a href="deconnexion.php">Déconnexion</a></header>
-<main class="pedag-page"><div class="pedag-wrap">
-  <div class="pedag-head"><div><h1>Comptes enseignants</h1><p>Création réservée au SuperAdmin ; les enseignants n’ont pas d’inscription publique.</p></div></div>
-  <?php if ($flash): ?><div class="pedag-alert" role="status"><?= pedagogie_e($flash) ?></div><?php endif; ?>
+<header class="topbar">
+  <a href="dashboard.php"><i class="ri-arrow-left-line"></i> Retour au tableau de bord</a>
+  <nav class="toplinks">
+    <a href="administrateurs.php"><i class="ri-shield-user-line"></i> Administrateurs</a>
+    <a href="enseignants.php" aria-current="page"><i class="ri-user-settings-line"></i> Professeurs</a>
+    <a href="deconnexion.php"><i class="ri-logout-box-r-line"></i> Déconnexion</a>
+  </nav>
+</header>
+<main>
+  <section class="heading">
+    <div>
+      <h1>Gestion des professeurs</h1>
+      <p class="sub">Créez les comptes enseignants et gérez leurs accès à la plateforme. Il n’y a pas d’inscription publique.</p>
+    </div>
+    <button class="btn" id="addBtn" type="button"><i class="ri-user-add-line"></i> Ajouter un professeur</button>
+  </section>
+
+  <?php if ($flash): ?><div class="alerte alerte--<?= is_array($identifiantsUneFois) || str_starts_with((string) $flash, 'Compte') ? 'succes' : 'erreur' ?>" role="status"><?= pedagogie_e($flash) ?></div><?php endif; ?>
   <?php if (is_array($identifiantsUneFois)): ?>
-    <section class="pedag-panel" aria-live="polite" style="margin-bottom:18px">
-      <h2>Accès temporaire — à remettre directement à l’enseignant</h2>
-      <p><strong><?= pedagogie_e($identifiantsUneFois['nom']) ?></strong> · <?= pedagogie_e($identifiantsUneFois['email']) ?></p>
-      <p>Mot de passe temporaire (affiché une seule fois) : <code><?= pedagogie_e($identifiantsUneFois['motdepasse']) ?></code></p>
-      <p class="pedag-muted">À la première connexion, l’enseignant devra le remplacer avant d’accéder à son espace. Aucun courriel n’a été envoyé.</p>
+    <section class="identifiants" aria-live="polite">
+      <strong>Accès temporaire — à remettre directement au professeur</strong><br>
+      <?= pedagogie_e($identifiantsUneFois['nom']) ?> · <?= pedagogie_e($identifiantsUneFois['email']) ?><br>
+      Mot de passe temporaire (affiché une seule fois) : <code><?= pedagogie_e($identifiantsUneFois['motdepasse']) ?></code><br>
+      <small>À la première connexion, le professeur devra le remplacer avant d’accéder à son espace. Aucun courriel n’a été envoyé.</small>
     </section>
   <?php endif; ?>
-  <section class="pedag-panel">
-    <h2>Créer un compte enseignant</h2>
-    <form class="pedag-form" method="post">
-      <?= hemip_csrf_input() ?><input type="hidden" name="action" value="creer">
-      <div class="pedag-field"><label for="nom">Nom</label><input id="nom" name="nom" maxlength="100" required></div>
-      <div class="pedag-field"><label for="prenom">Prénom</label><input id="prenom" name="prenom" maxlength="100" required></div>
-      <div class="pedag-field"><label for="email">E-mail</label><input id="email" name="email" type="email" maxlength="254" required></div>
-      <div class="pedag-field"><label for="telephone">Téléphone (facultatif)</label><input id="telephone" name="telephone" type="tel" maxlength="20"></div>
-      <button class="pedag-button" type="submit">Créer et générer un accès temporaire</button>
+
+  <section class="stats">
+    <article class="stat"><span>Total des professeurs</span><strong><?= count($liste) ?></strong></article>
+    <article class="stat"><span>Comptes actifs</span><strong><?= $nbActifs ?></strong></article>
+    <article class="stat"><span>Comptes suspendus</span><strong><?= count($liste) - $nbActifs ?></strong></article>
+  </section>
+
+  <section class="panel">
+    <div class="toolbar">
+      <div class="search"><i class="ri-search-line"></i><input id="search" type="search" placeholder="Rechercher un professeur..." aria-label="Rechercher"></div>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Professeur</th><th>Contact</th><th>Classes attribuées</th><th>Compte</th><th>Actions</th></tr></thead>
+        <tbody id="teacherRows">
+        <?php foreach ($liste as $enseignant):
+          $initiales = mb_strtoupper(mb_substr((string) $enseignant['prenom'], 0, 1) . mb_substr((string) $enseignant['nom'], 0, 1));
+          $classesEns = $classesParEnseignant[(int) $enseignant['id_enseignant']] ?? [];
+          $texte = mb_strtolower($enseignant['prenom'] . ' ' . $enseignant['nom'] . ' ' . $enseignant['email'] . ' ' . implode(' ', $classesEns));
+        ?>
+          <tr data-ligne data-texte="<?= pedagogie_e($texte) ?>">
+            <td data-label="Professeur"><div class="person"><div class="avatar"><?= pedagogie_e($initiales) ?></div><div><b><?= pedagogie_e($enseignant['prenom'] . ' ' . $enseignant['nom']) ?></b><small>Créé le <?= pedagogie_e(date('d/m/Y', strtotime($enseignant['date_creation']))) ?></small></div></div></td>
+            <td data-label="Contact"><?= pedagogie_e($enseignant['email']) ?><br><small><?= pedagogie_e($enseignant['telephone'] ?? '—') ?></small></td>
+            <td data-label="Classes attribuées"><div class="class-list"><?php if ($classesEns): foreach ($classesEns as $c): ?><span class="class-chip"><?= pedagogie_e($c) ?></span><?php endforeach; else: ?><span class="hint">Aucune classe attribuée</span><?php endif; ?></div></td>
+            <td data-label="Compte"><span class="tag <?= (int) $enseignant['actif'] === 1 ? 'on' : 'off' ?>"><?= (int) $enseignant['actif'] === 1 ? 'Actif' : 'Suspendu' ?></span><?php if ((int) $enseignant['force_changement_mdp'] === 1): ?><br><small class="hint">Mot de passe à remplacer</small><?php endif; ?></td>
+            <td data-label="Actions"><div class="actions">
+              <form method="post" action="enseignants.php"<?= (int) $enseignant['actif'] === 1 ? ' data-confirmer="Suspendre le compte de ' . pedagogie_e($enseignant['prenom'] . ' ' . $enseignant['nom']) . ' ?"' : '' ?>>
+                <?= hemip_csrf_input() ?>
+                <input type="hidden" name="id_enseignant" value="<?= (int) $enseignant['id_enseignant'] ?>">
+                <input type="hidden" name="action" value="<?= (int) $enseignant['actif'] === 1 ? 'suspendre' : 'reactiver' ?>">
+                <button class="btn <?= (int) $enseignant['actif'] === 1 ? 'danger' : 'light' ?> small" type="submit"><i class="<?= (int) $enseignant['actif'] === 1 ? 'ri-pause-circle-line' : 'ri-play-circle-line' ?>" aria-hidden="true"></i><span><?= (int) $enseignant['actif'] === 1 ? 'Suspendre' : 'Réactiver' ?></span></button>
+              </form>
+            </div></td>
+          </tr>
+        <?php endforeach; ?>
+        </tbody>
+      </table>
+      <div class="empty" id="teacherEmpty"<?= $liste ? ' hidden' : '' ?>><?= $liste ? 'Aucun professeur trouvé.' : 'Aucun compte enseignant.' ?></div>
+    </div>
+    <p class="hint">Les classes se gèrent depuis les affectations du service académique (SAC). Un compte suspendu ne peut plus se connecter.</p>
+  </section>
+</main>
+
+<div class="modal" id="teacherModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="dialog">
+    <div class="dialoghead">
+      <h2 id="modalTitle">Ajouter un professeur</h2>
+      <button class="close" id="closeModal" type="button" aria-label="Fermer">&times;</button>
+    </div>
+    <div class="notice">Le compte est créé par l’administration avec un mot de passe temporaire, affiché une seule fois. Le professeur ne crée pas lui-même son compte.</div>
+    <form id="teacherForm" method="post" action="enseignants.php">
+      <?= hemip_csrf_input() ?>
+      <input type="hidden" name="action" value="creer">
+      <div class="formgrid">
+        <div class="field"><label for="prenom">Prénom *</label><input id="prenom" name="prenom" maxlength="100" required></div>
+        <div class="field"><label for="nom">Nom *</label><input id="nom" name="nom" maxlength="100" required></div>
+        <div class="field full"><label for="email">Adresse e-mail *</label><input id="email" name="email" type="email" maxlength="254" required placeholder="professeur@hemip.cg"></div>
+        <div class="field full"><label for="telephone">Téléphone (facultatif)</label><input id="telephone" name="telephone" type="tel" maxlength="20"></div>
+      </div>
+      <div class="formactions">
+        <button type="button" class="btn light" id="cancelBtn">Annuler</button>
+        <button class="btn" type="submit">Créer et générer un accès temporaire</button>
+      </div>
     </form>
-  </section>
-  <section class="pedag-panel" style="margin-top:18px">
-    <h2>Liste des enseignants (<?= count($liste) ?>)</h2>
-    <?php if (!$liste): ?><p class="pedag-muted">Aucun compte enseignant.</p><?php else: ?>
-    <div class="pedag-table-wrap"><table class="pedag-table"><thead><tr><th>Enseignant</th><th>Contact</th><th>Affectations</th><th>Compte</th><th>Action</th></tr></thead><tbody>
-    <?php foreach ($liste as $enseignant): ?><tr>
-      <td><?= pedagogie_e($enseignant['prenom'] . ' ' . $enseignant['nom']) ?><br><span class="pedag-muted">Créé le <?= pedagogie_e(date('d/m/Y', strtotime($enseignant['date_creation']))) ?></span></td>
-      <td><?= pedagogie_e($enseignant['email']) ?><br><span class="pedag-muted"><?= pedagogie_e($enseignant['telephone'] ?? '—') ?></span></td>
-      <td><?= (int) $enseignant['nb_affectations'] ?></td>
-      <td><span class="pedag-tag"><?= (int) $enseignant['actif'] === 1 ? 'Actif' : 'Suspendu' ?></span><?php if ((int) $enseignant['force_changement_mdp'] === 1): ?><br><span class="pedag-muted">Mot de passe à remplacer</span><?php endif; ?></td>
-      <td><form method="post"><?= hemip_csrf_input() ?><input type="hidden" name="id_enseignant" value="<?= (int) $enseignant['id_enseignant'] ?>"><input type="hidden" name="action" value="<?= (int) $enseignant['actif'] === 1 ? 'suspendre' : 'reactiver' ?>"><button class="pedag-button <?= (int) $enseignant['actif'] === 1 ? 'pedag-button--danger' : '' ?>" type="submit"><?= (int) $enseignant['actif'] === 1 ? 'Suspendre' : 'Réactiver' ?></button></form></td>
-    </tr><?php endforeach; ?>
-    </tbody></table></div><?php endif; ?>
-  </section>
-</div></main>
+  </div>
+</div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const modal = $('teacherModal');
+  const ouvrir = () => { $('teacherForm').reset(); modal.classList.add('show'); $('prenom').focus(); };
+  const fermer = () => modal.classList.remove('show');
+  $('addBtn').addEventListener('click', ouvrir);
+  $('closeModal').addEventListener('click', fermer);
+  $('cancelBtn').addEventListener('click', fermer);
+  modal.addEventListener('click', (e) => { if (e.target === modal) fermer(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fermer(); });
+
+  document.querySelectorAll('form[data-confirmer]').forEach((f) =>
+    f.addEventListener('submit', (e) => { if (!confirm(f.dataset.confirmer)) e.preventDefault(); }));
+
+  const lignes = [...document.querySelectorAll('[data-ligne]')];
+  const vide = $('teacherEmpty');
+  $('search').addEventListener('input', (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    let visibles = 0;
+    lignes.forEach((l) => { const ok = l.dataset.texte.includes(q); l.hidden = !ok; if (ok) visibles++; });
+    vide.hidden = visibles !== 0 || lignes.length === 0;
+  });
+})();
+</script>
 </body>
 </html>
