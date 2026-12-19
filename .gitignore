@@ -1,2 +1,6 @@
 # Fichiers déposés par les utilisateurs (supports de cours, emplois du temps) : jamais versionnés
 config/storage/
+
+# Réglages SMTP réels et journal des e-mails : locaux, jamais versionnés
+config/config-mail.local.php
+config/logs/
