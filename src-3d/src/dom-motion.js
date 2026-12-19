@@ -98,7 +98,7 @@ function heroIntro() {
 }
 
 function sectionTitles() {
-  document.querySelectorAll('.content_pourquoi h1').forEach((title) => {
+  document.querySelectorAll('.content_pourquoi h1, .content_pourquoi h2').forEach((title) => {
     const words = splitWords(title);
     gsap.set(words, { yPercent: 110 });
     ScrollTrigger.create({

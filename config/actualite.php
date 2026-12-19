@@ -444,6 +444,7 @@ try {
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Aller au contenu</a>
 
 <header class="header">
 
@@ -856,7 +857,7 @@ try {
     class="actu-tab-content active"
 >
 
-<main class="container-actu">
+<main id="main-content" tabindex="-1" class="container-actu">
 
   <section class="news-grid">
 

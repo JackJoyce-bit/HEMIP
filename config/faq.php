@@ -60,6 +60,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Aller au contenu</a>
 
 <header class="header">
 
@@ -218,7 +219,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 
 </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         <section class="faq-hero" aria-labelledby="faq-title">
             <span class="faq-eyebrow">Questions fréquentes</span>
             <h1 id="faq-title">Une question ?<br><em>Commençons ici.</em></h1>

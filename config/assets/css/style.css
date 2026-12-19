@@ -755,7 +755,9 @@ backdrop-filter: blur(8px);
     
 }
 
-.content_pourquoi h1{
+.content_pourquoi h1,
+.content_pourquoi h2{
+    margin-top:.67em;
     font-size:3rem ;
     font-weight:400 ;
     line-height:3.5rem;

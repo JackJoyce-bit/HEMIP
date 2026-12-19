@@ -64,6 +64,7 @@ $message = "";
     </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Aller au contenu</a>
 <header class="header">
     <nav class="navbar" aria-label="Navigation principale">
         <a href="index.php" class="logo"><img src="assets/img/logo-hemip.jpg" alt="Logo HEMIP"><span>HEMIP</span></a>
@@ -134,7 +135,7 @@ $message = "";
         </ul>
     </nav>
 </header>
-<main class="achievement-page">
+<main id="main-content" tabindex="-1" class="achievement-page">
     <section class="independent-page-hero" aria-labelledby="achievement-page-title">
         <div class="independent-page-hero-inner">
             <div>

@@ -53,6 +53,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte']) && $_SESSION['etudiant
     </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Aller au contenu</a>
 <header class="header">
     <nav class="navbar" aria-label="Navigation principale">
         <a href="index.php" class="logo"><img src="assets/img/logo-hemip.jpg" alt="Logo HEMIP"><span>HEMIP</span></a>
@@ -88,7 +89,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte']) && $_SESSION['etudiant
         </ul>
     </nav>
 </header>
-<main class="contact-page-main">
+<main id="main-content" tabindex="-1" class="contact-page-main">
     <section class="independent-page-hero" aria-labelledby="contact-page-title">
         <div class="independent-page-hero-inner">
             <div>

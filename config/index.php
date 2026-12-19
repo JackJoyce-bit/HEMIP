@@ -52,7 +52,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
         /* « Pourquoi choisir HEMIP » : titre à gauche, cartes pleine largeur, puis images */
         #ecole.container_pourquoi { display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 24px; margin-top: 40px; }
         #ecole .why-head { width: 100%; max-width: 100%; text-align: left; align-self: flex-start; }
-        #ecole .why-head h1 { text-align: left; margin-left: 0; margin-right: auto; }
+        #ecole .why-head h2 { text-align: left; margin-left: 0; margin-right: auto; }
         #ecole .why-wide { width: 100%; max-width: 100%; }
         .why-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
         .why-item { padding: 20px 20px 22px; border: 1px solid #e6edf3; border-radius: 18px; background: #fff; min-width: 0; }
@@ -96,6 +96,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Aller au contenu</a>
 
 <header class="header">
 
@@ -248,6 +249,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 </header>
 
 <!-- CONTENUE DE LA PAGE -->
+<main id="main-content" tabindex="-1">
 
   <!-- ================= HERO ================= -->
         <section class="hero" id="accueil" data-home-carousel role="region" aria-roledescription="carrousel" aria-label="Accueil HEMIP : photos de l’école">
@@ -390,7 +392,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 
                     <span>Notre vision</span>
 
-                    <h3>
+                    <h3 role="heading" aria-level="2">
                         Former les leaders
                         de demain.
                     </h3>
@@ -463,9 +465,9 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
         <section class="container_pourquoi" id="ecole">
     <!-- 1) Titre, aligné à gauche -->
     <div class="content_pourquoi why-head reveal">
-        <h1> Pourquoi choisir
+        <h2> Pourquoi choisir
             <span class="titre_pourquoi"> HEMIP ?</span>
-        </h1>
+        </h2>
     </div>
 
     <!-- 2) Cartes (même présentation que l'équipe académique) puis bouton -->
@@ -695,6 +697,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 
 </section>
 
+</main>
 <footer class="footer reveal">
     <div class="footer-container " id="footer">
 

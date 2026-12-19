@@ -70,7 +70,7 @@ body { font-family: var(--mo-font); }
     radial-gradient(60% 50% at 12% 0%, rgba(35, 168, 235, .10), transparent 70%),
     linear-gradient(180deg, #fff 0%, #f2f9fd 100%);
 }
-.content_pourquoi h1 { font-family: var(--mo-font); letter-spacing: -.02em; }
+.content_pourquoi h1, .content_pourquoi h2 { font-family: var(--mo-font); letter-spacing: -.02em; }
 
 #ecole .why-grid { counter-reset: why; perspective: 1100px; gap: 16px; }
 #ecole .why-item {
@@ -249,3 +249,14 @@ body { font-family: var(--mo-font); }
   #ecole .why-item,
   #ecole .why-item::after { transition: none; }
 }
+
+/* Accessibilité : lien d'évitement, visible seulement au focus clavier */
+.skip-link {
+  position: fixed; top: 8px; left: 8px; z-index: 10000;
+  padding: 12px 18px; border-radius: 10px;
+  background: #0c2a45; color: #fff; font: 600 15px/1.2 var(--mo-font, sans-serif);
+  text-decoration: none; box-shadow: 0 6px 24px rgba(0,0,0,.25);
+  transform: translateY(-160%);
+}
+.skip-link:focus { transform: none; outline: 3px solid #23a8eb; outline-offset: 2px; }
+#main-content:focus { outline: none; }
