@@ -934,8 +934,7 @@ try {
 
         <img
             src="assets/img/journee-fraicheur.png"
-            alt="Journée de fraîcheur à HEMIP le 2 juin 2026"
-        >
+            alt="Journée de fraîcheur à HEMIP le 2 juin 2026" loading="lazy" decoding="async">
 
         <span class="tag">
             Vie estudiantine
@@ -996,8 +995,7 @@ try {
 
         <img
             src="assets/img/img-master.png"
-            alt="Inscriptions ouvertes pour le cycle Master à HEMIP"
-        >
+            alt="Inscriptions ouvertes pour le cycle Master à HEMIP" loading="lazy" decoding="async">
 
         <span class="tag">
             Formation
@@ -1065,8 +1063,7 @@ try {
 
                     <img
                         src="<?= htmlspecialchars($actualite['image']) ?>"
-                        alt="<?= htmlspecialchars($actualite['titre']) ?>"
-                    >
+                        alt="<?= htmlspecialchars($actualite['titre']) ?>" loading="lazy" decoding="async">
 
                 <?php else: ?>
 
