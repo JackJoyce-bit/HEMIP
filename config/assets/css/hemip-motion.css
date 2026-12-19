@@ -1,0 +1,244 @@
+/* =============================================================
+   HEMIP · Mouvement et profondeur (Three.js + GSAP)
+   Chargé après les autres feuilles de la page d'accueil.
+   Couleurs : bleu #23a8eb / #0a6fa5, rouge #D12C25, marine #0c2a45.
+   ============================================================= */
+
+:root {
+  --mo-font: "DM Sans", Arial, sans-serif;
+  --mo-serif: "Playfair Display", Georgia, serif;
+  --mo-blue: #23a8eb;
+  --mo-blue-deep: #0a6fa5;
+  --mo-red: #d12c25;
+  --mo-navy: #0c2a45;
+  --mo-ice: #7fd0f7;
+}
+
+body { font-family: var(--mo-font); }
+
+/* ---------- Garde-fou : le texte du hero ne reste jamais masqué si le script échoue ---------- */
+.js-motion:not(.motion-ready) .hero-content h1,
+.js-motion:not(.motion-ready) .hero-content > p,
+.js-motion:not(.motion-ready) .hero-content .hero-buttons,
+.js-motion:not(.motion-ready) .hero-content .hero-info { opacity: 0; }
+
+/* ---------- Barre de progression de lecture ---------- */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 1001;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--mo-blue), var(--mo-blue-deep) 60%, var(--mo-red));
+  pointer-events: none;
+}
+
+/* ---------- Hero ---------- */
+.hero-3d {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.hero-3d.is-ready { opacity: 1; }
+
+.hero-content h1 { font-family: var(--mo-font); font-weight: 700; }
+.hero-content h1 span { font-family: var(--mo-serif); font-style: normal; font-weight: 600; letter-spacing: -.03em; }
+.hero-content h1 .mw,
+.hero-content h1 .mw-i { color: inherit; font-family: inherit; font-style: inherit; font-weight: inherit; letter-spacing: inherit; }
+
+/* Mots masqués pour l'animation d'entrée des titres */
+.mw { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .08em .16em 0; margin: 0 -.08em -.16em 0; }
+.mw-i { display: inline-block; will-change: transform; }
+
+.hero-buttons .btn { will-change: translate; }
+
+/* ---------- Section « Pourquoi choisir HEMIP » ---------- */
+#ecole.container_pourquoi { position: relative; isolation: isolate; }
+#ecole.container_pourquoi::before {
+  content: "";
+  position: absolute;
+  inset: 0 -50vw;
+  z-index: -1;
+  background:
+    radial-gradient(60% 50% at 12% 0%, rgba(35, 168, 235, .10), transparent 70%),
+    linear-gradient(180deg, #fff 0%, #f2f9fd 100%);
+}
+.content_pourquoi h1, .content_pourquoi h2 { font-family: var(--mo-font); letter-spacing: -.02em; }
+
+#ecole .why-grid { perspective: 1100px; gap: 16px; }
+#ecole .why-item {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 24px 26px;
+  border: 1px solid #d7e6f1;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(10, 42, 71, .05), 0 18px 34px -22px rgba(10, 42, 71, .28);
+  transform-style: preserve-3d;
+  transition: border-color .3s ease, box-shadow .35s ease;
+}
+#ecole .why-item:hover,
+#ecole .why-item:focus-within {
+  border-color: #a9d6f1;
+  box-shadow: 0 2px 4px rgba(10, 42, 71, .06), 0 28px 48px -24px rgba(10, 111, 165, .42);
+}
+#ecole .why-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease;
+  background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 0%), rgba(35, 168, 235, .16), transparent 62%);
+}
+#ecole .why-item:hover::after { opacity: 1; }
+#ecole .why-item strong { font-family: var(--mo-font); font-size: 1.04rem; letter-spacing: -.005em; }
+#ecole .why-item p { color: #55626f; }
+
+/* ---------- Scène 3D « L'excellence HEMIP » ---------- */
+.showcase {
+  position: relative;
+  isolation: isolate;
+  color: #eaf6ff;
+  background: #040f1b;
+  font-family: var(--mo-font);
+}
+.showcase-stage {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.showcase-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(70% 80% at 72% 45%, #13527f 0, #0a2a47 40%, #040f1b 100%);
+}
+.showcase-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(4, 15, 27, .82) 0%, rgba(4, 15, 27, .5) 38%, rgba(4, 15, 27, 0) 64%);
+}
+.showcase-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: none;
+}
+.showcase--rendered .showcase-canvas { display: block; }
+
+.showcase-copy {
+  position: relative;
+  z-index: 2;
+  width: min(1250px, calc(100% - 50px));
+  margin: 0 auto;
+  padding: 120px 0 90px;
+}
+.showcase-copy > * { max-width: 540px; }
+.showcase h2 {
+  margin: 0 0 34px;
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -.025em;
+  color: #fff;
+}
+.showcase h2 em { font-family: var(--mo-serif); font-style: normal; font-weight: 600; color: var(--mo-ice); }
+.showcase-steps { list-style: none; margin: 0; padding: 0; display: grid; }
+.showcase-step {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 14px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(255, 255, 255, .16);
+  opacity: .62;
+  transition: opacity .5s ease, border-color .5s ease;
+}
+.showcase-step.is-active { opacity: 1; border-top-color: var(--mo-blue); }
+.step-num { font-size: .8rem; font-weight: 700; line-height: 2; letter-spacing: .12em; color: var(--mo-ice); }
+.showcase-step h3 { margin: 0 0 6px; font-size: 1.28rem; font-weight: 700; color: #fff; }
+.showcase-step p { margin: 0; font-size: .98rem; line-height: 1.65; color: #c3dcee; }
+
+.showcase-meter {
+  position: absolute;
+  z-index: 2;
+  right: max(20px, 3vw);
+  top: 50%;
+  width: 3px;
+  height: 170px;
+  margin-top: -85px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .16);
+  display: none;
+}
+.showcase-meter span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(var(--mo-blue), var(--mo-red));
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+}
+
+/* Mode scène épinglée au scroll (activé par le script quand WebGL fonctionne) */
+.showcase--3d { height: 420vh; }
+.showcase--3d .showcase-stage { position: sticky; top: 0; height: 100vh; min-height: 0; }
+.showcase--3d .showcase-meter { display: block; }
+
+/* Mode statique : mouvement réduit ou WebGL indisponible */
+.showcase--static .showcase-stage { display: block; min-height: 0; }
+.showcase--static .showcase-canvas { position: relative; height: 56vh; }
+.showcase--static .showcase-stage::after { display: none; }
+.showcase--static .showcase-copy { padding: 48px 0 72px; }
+.showcase--static .showcase-step { opacity: 1; }
+.showcase:not(.showcase--rendered).showcase--static .showcase-canvas { display: none; }
+.showcase:not(.showcase--rendered).showcase--static .showcase-copy { padding-top: 110px; }
+
+@media (max-width: 899px) {
+  .showcase--3d { height: 360vh; }
+  .showcase-stage::after { background: linear-gradient(0deg, rgba(4, 15, 27, .92) 0%, rgba(4, 15, 27, .6) 42%, rgba(4, 15, 27, 0) 70%); }
+  .showcase--3d .showcase-stage { align-items: flex-end; }
+  .showcase--3d .showcase-copy { padding: 0 0 36px; }
+  .showcase h2 { margin-bottom: 18px; font-size: 1.6rem; }
+  .showcase--3d .showcase-step:not(.is-active) p { display: none; }
+  .showcase--3d .showcase-step { padding: 12px 0; }
+  .showcase--3d .showcase-meter { display: none; }
+  .showcase--static .showcase-canvas { height: 46vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress { display: none; }
+  .hero-3d { transition: none; }
+  #ecole .why-item,
+  #ecole .why-item::after { transition: none; }
+}
+
+/* Accessibilité : lien d'évitement, visible seulement au focus clavier */
+.skip-link {
+  position: fixed; top: 8px; left: 8px; z-index: 10000;
+  padding: 12px 18px; border-radius: 10px;
+  background: #0c2a45; color: #fff; font: 600 15px/1.2 var(--mo-font, sans-serif);
+  text-decoration: none; box-shadow: 0 6px 24px rgba(0,0,0,.25);
+  transform: translateY(-160%);
+}
+.skip-link:focus { transform: none; outline: 3px solid #23a8eb; outline-offset: 2px; }
+#main-content:focus { outline: none; }
+
+/* Libellés des chiffres du hero : 12 px minimum */
+.hero .hero-info .info-item span { font-size: .75rem; }

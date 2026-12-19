@@ -228,8 +228,10 @@ try {
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
   >
+    <script>document.documentElement.classList.add('js-motion');setTimeout(function(){document.documentElement.classList.add('motion-ready')},3500);</script>
 
   <title>Actualités | HEMIP</title>
+    <?php require_once __DIR__ . '/seo-meta.php'; seo_meta('Actualités | HEMIP', "Les dernières actualités de HEMIP : inscriptions, cérémonies, événements et vie de l'école.", 'actualite.php'); ?>
 
   <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/fonts.css') ?>">
 
@@ -437,9 +439,13 @@ try {
     <link rel="stylesheet" href="<?= asset('assets/css/pwa.css') ?>">
   <link rel="stylesheet" href="<?= asset('assets/css/hemip-theme.css') ?>">
     <link rel="stylesheet" href="<?= asset('assets/css/responsive.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/dm-sans.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/playfair.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/css/hemip-motion.css') ?>">
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Aller au contenu</a>
 
 <header class="header">
 
@@ -852,7 +858,7 @@ try {
     class="actu-tab-content active"
 >
 
-<main class="container-actu">
+<main id="main-content" tabindex="-1" class="container-actu">
 
   <section class="news-grid">
 
@@ -930,8 +936,7 @@ try {
 
         <img
             src="assets/img/journee-fraicheur.png"
-            alt="Journée de fraîcheur à HEMIP le 2 juin 2026"
-        >
+            alt="Journée de fraîcheur à HEMIP le 2 juin 2026" loading="lazy" decoding="async">
 
         <span class="tag">
             Vie estudiantine
@@ -992,8 +997,7 @@ try {
 
         <img
             src="assets/img/img-master.png"
-            alt="Inscriptions ouvertes pour le cycle Master à HEMIP"
-        >
+            alt="Inscriptions ouvertes pour le cycle Master à HEMIP" loading="lazy" decoding="async">
 
         <span class="tag">
             Formation
@@ -1061,8 +1065,7 @@ try {
 
                     <img
                         src="<?= htmlspecialchars($actualite['image']) ?>"
-                        alt="<?= htmlspecialchars($actualite['titre']) ?>"
-                    >
+                        alt="<?= htmlspecialchars($actualite['titre']) ?>" loading="lazy" decoding="async">
 
                 <?php else: ?>
 
@@ -1548,6 +1551,7 @@ document
 </script>
 
 <script src="<?= asset('assets/js/pwa.js') ?>" defer></script>
+<script type="module" src="<?= asset('assets/js/3d/motion.js') ?>"></script>
 
 </body>
 

@@ -22,6 +22,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte']) && $_SESSION['etudiant
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script>document.documentElement.classList.add('js-motion');setTimeout(function(){document.documentElement.classList.add('motion-ready')},3500);</script>
     <meta name="description" content="Contactez l’équipe de la Haute École de Management et d’Ingénierie la Percée (HEMIP).">
     <meta name="theme-color" content="#1094d7">
     <meta name="application-name" content="HEMIP">
@@ -38,8 +39,12 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte']) && $_SESSION['etudiant
     <link rel="stylesheet" href="<?= asset('assets/css/home-sections.css') ?>">
     <link rel="stylesheet" href="<?= asset('assets/css/independent-pages.css') ?>">
     <title>Contact | HEMIP</title>
+    <?php require_once __DIR__ . '/seo-meta.php'; seo_meta('Contact | HEMIP', 'Contactez l’équipe de la Haute École de Management et d’Ingénierie la Percée (HEMIP).', 'contact.php', 'assets/img/hemip-campus.jpg', false); ?>
   <link rel="stylesheet" href="<?= asset('assets/css/hemip-theme.css') ?>">
     <link rel="stylesheet" href="<?= asset('assets/css/responsive.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/dm-sans.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/playfair.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/css/hemip-motion.css') ?>">
     <style>
         /* Augmentation de la taille du texte */
         .home-contact-copy p, .home-contact-detail {
@@ -49,6 +54,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte']) && $_SESSION['etudiant
     </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Aller au contenu</a>
 <header class="header">
     <nav class="navbar" aria-label="Navigation principale">
         <a href="index.php" class="logo"><img src="assets/img/logo-hemip.jpg" alt="Logo HEMIP"><span>HEMIP</span></a>
@@ -84,7 +90,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte']) && $_SESSION['etudiant
         </ul>
     </nav>
 </header>
-<main class="contact-page-main">
+<main id="main-content" tabindex="-1" class="contact-page-main">
     <section class="independent-page-hero" aria-labelledby="contact-page-title">
         <div class="independent-page-hero-inner">
             <div>
@@ -229,5 +235,6 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte']) && $_SESSION['etudiant
 </footer>
 <script src="<?= asset('assets/js/main.js') ?>"></script>
 <script src="<?= asset('assets/js/pwa.js') ?>" defer></script>
+<script type="module" src="<?= asset('assets/js/3d/motion.js') ?>"></script>
 </body>
 </html>

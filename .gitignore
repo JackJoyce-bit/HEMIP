@@ -1,22 +1,9 @@
-# =============================================================
-# Secrets et configuration locale — NE JAMAIS versionner
-# =============================================================
+# Fichiers déposés par les utilisateurs (supports de cours, emplois du temps) : jamais versionnés
+config/storage/
 
-# Identifiants SMTP réels (mot de passe d'application Gmail, etc.)
+# Réglages SMTP réels et journal des e-mails : locaux, jamais versionnés
 config/config-mail.local.php
+config/logs/
 
-# Journaux et données locales d'exécution
-config/logs/*.log
-config/uploads/*
-!config/uploads/.htaccess
-
-# Sessions de test locales
-.work/contact-test-sessions/
-.work/previews/
-.work/pdf-assets/
-
-# Éditeur / système
-.vscode/settings.json
-Thumbs.db
-desktop.ini
-.DS_Store
+# Dépendances de build des animations 3D
+src-3d/node_modules/

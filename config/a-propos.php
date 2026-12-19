@@ -11,7 +11,9 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script>document.documentElement.classList.add('js-motion');setTimeout(function(){document.documentElement.classList.add('motion-ready')},3500);</script>
 <title>À propos | HEMIP</title>
+    <?php require_once __DIR__ . '/seo-meta.php'; seo_meta('À propos | HEMIP', "Histoire, vision, infrastructures et équipes de HEMIP, établissement d'enseignement supérieur privé agréé par le ministère de l'Enseignement supérieur du Congo.", 'a-propos.php'); ?>
 <link rel="stylesheet" href="<?= asset('assets/css/style.css') ?>">
 <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/fonts.css') ?>">
 <link href="<?= asset('assets/vendor/remixicon/remixicon.css') ?>" rel="stylesheet">
@@ -277,8 +279,12 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
     <link rel="stylesheet" href="<?= asset('assets/css/pwa.css') ?>">
   <link rel="stylesheet" href="<?= asset('assets/css/hemip-theme.css') ?>">
     <link rel="stylesheet" href="<?= asset('assets/css/responsive.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/dm-sans.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/playfair.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/css/hemip-motion.css') ?>">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Aller au contenu</a>
     <header class="header">
         <nav class="navbar">
         <a href="index.php" class="logo">
@@ -372,7 +378,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
         <h1>À propos de HEMIP</h1><p>HEMIP est un établissement privé d’enseignement supérieur, définitivement agréé par le ministère de l’Enseignement supérieur de la République du Congo. Présente à Pointe-Noire depuis 2013, l’institution accompagne les étudiants dans leur formation et les aide à acquérir les connaissances et les compétences nécessaires pour réussir leur insertion dans le monde professionnel.</p>
     </section>
 
-    <main class="about-wrap">
+    <main id="main-content" tabindex="-1" class="about-wrap">
 
     <section class="about-section">
         <div class="about-heading">
@@ -777,5 +783,6 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 
 <script src="<?= asset('assets/js/main.js') ?>"></script>
  <script src="<?= asset('assets/js/pwa.js') ?>" defer></script>
+<script type="module" src="<?= asset('assets/js/3d/motion.js') ?>"></script>
 
 </body></html>

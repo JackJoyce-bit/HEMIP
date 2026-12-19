@@ -15,6 +15,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script>document.documentElement.classList.add('js-motion');setTimeout(function(){document.documentElement.classList.add('motion-ready')},3500);</script>
 
     <!-- Remix Icon -->
     <link
@@ -32,6 +33,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
      <!-- favicon -->
     <link rel="icon" type="image/png" href="assets/icons/hemip-192.png">
     <title>Questions fréquentes | HEMIP</title>
+    <?php require_once __DIR__ . '/seo-meta.php'; seo_meta('Questions fréquentes | HEMIP', "Réponses aux questions fréquentes sur les formations, l'inscription, les frais et la vie étudiante à HEMIP.", 'faq.php', 'assets/img/hemip-campus.jpg', false); ?>
     <meta name="description" content="Réponses aux questions fréquentes sur les formations, l'inscription, les frais et la vie étudiante à HEMIP.">
 
     <meta name="theme-color" content="#23a8eb">
@@ -45,6 +47,9 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/hemip-192.png">
     
     <link rel="stylesheet" href="<?= asset('assets/css/responsive.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/dm-sans.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/playfair.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/css/hemip-motion.css') ?>">
 
     <style>
         /* Augmentation de la taille du texte pour les FAQ */
@@ -56,6 +61,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Aller au contenu</a>
 
 <header class="header">
 
@@ -214,7 +220,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 
 </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         <section class="faq-hero" aria-labelledby="faq-title">
             <span class="faq-eyebrow">Questions fréquentes</span>
             <h1 id="faq-title">Une question ?<br><em>Commençons ici.</em></h1>
@@ -420,5 +426,6 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 
 <script src="<?= asset('assets/js/main.js') ?>"></script>
   <script src="<?= asset('assets/js/pwa.js') ?>" defer></script>
+<script type="module" src="<?= asset('assets/js/3d/motion.js') ?>"></script>
 </body>
 </html>

@@ -763,3 +763,7 @@
     .home-slider-controls { gap: 5px; }
     .home-slider-controls button { min-width: 34px; min-height: 34px; }
 }
+/* Zone tactile des pastilles : 24 px minimum sans changer leur aspect */
+.home-slider-controls .home-slider-dot { position: relative; }
+.home-slider-controls .home-slider-dot::after { content: ""; position: absolute; inset: -9px -3px; }
+@media (max-width: 899px) { .home-slider-dots { gap: 9px; } }

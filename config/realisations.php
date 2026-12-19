@@ -26,6 +26,7 @@ $message = "";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script>document.documentElement.classList.add('js-motion');setTimeout(function(){document.documentElement.classList.add('motion-ready')},3500);</script>
     <meta name="description" content="Découvrir l’essai de valorisation des os de bétail présenté dans le dossier de HEMIP.">
     <meta name="theme-color" content="#1094d7">
     <meta name="application-name" content="HEMIP">
@@ -41,8 +42,12 @@ $message = "";
     <link rel="stylesheet" href="<?= asset('assets/css/pwa.css') ?>">
     <link rel="stylesheet" href="<?= asset('assets/css/independent-pages.css') ?>">
     <title>Nos réalisations | HEMIP</title>
+    <?php require_once __DIR__ . '/seo-meta.php'; seo_meta('Nos réalisations | HEMIP', 'Découvrir l’essai de valorisation des os de bétail présenté dans le dossier de HEMIP.', 'realisations.php', 'assets/img/hemip-campus.jpg', false); ?>
   <link rel="stylesheet" href="<?= asset('assets/css/hemip-theme.css') ?>">
     <link rel="stylesheet" href="<?= asset('assets/css/responsive.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/dm-sans.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/playfair.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/css/hemip-motion.css') ?>">
     <style>
         /* Augmentation de la taille du texte */
         .achievement-wrap p, .achievement-wrap h3, .achievement-wrap h2 {
@@ -60,6 +65,7 @@ $message = "";
     </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Aller au contenu</a>
 <header class="header">
     <nav class="navbar" aria-label="Navigation principale">
         <a href="index.php" class="logo"><img src="assets/img/logo-hemip.jpg" alt="Logo HEMIP"><span>HEMIP</span></a>
@@ -130,7 +136,7 @@ $message = "";
         </ul>
     </nav>
 </header>
-<main class="achievement-page">
+<main id="main-content" tabindex="-1" class="achievement-page">
     <section class="independent-page-hero" aria-labelledby="achievement-page-title">
         <div class="independent-page-hero-inner">
             <div>
@@ -335,5 +341,6 @@ $message = "";
 </footer>
 <script src="<?= asset('assets/js/main.js') ?>"></script>
 <script src="<?= asset('assets/js/pwa.js') ?>" defer></script>
+<script type="module" src="<?= asset('assets/js/3d/motion.js') ?>"></script>
 </body>
 </html>

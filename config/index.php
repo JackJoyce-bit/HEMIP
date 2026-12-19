@@ -15,6 +15,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script>document.documentElement.classList.add('js-motion');setTimeout(function(){document.documentElement.classList.add('motion-ready')},3500);</script>
 
     <!-- Remix Icon -->
     <link
@@ -30,7 +31,8 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 
      <!-- favicon -->
     <link rel="icon" type="image/png" href="assets/icons/hemip-192.png">
-    <title>Site web | HEMIP</title>
+    <title>HEMIP | Haute École de Management et d'Ingénierie la Percée</title>
+    <?php require_once __DIR__ . '/seo-meta.php'; seo_meta("HEMIP | Haute École de Management et d'Ingénierie la Percée", 'HEMIP, à Pointe-Noire : formations en gestion, informatique, génie industriel et pétrolier, avec laboratoires, ateliers et stages en entreprise partenaire.', 'index.php'); ?>
 
     <meta name="theme-color" content="#23a8eb">
     <meta name="application-name" content="HEMIP">
@@ -43,12 +45,15 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/hemip-192.png">
     
     <link rel="stylesheet" href="<?= asset('assets/css/responsive.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/dm-sans.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/playfair.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/css/hemip-motion.css') ?>">
 
     <style>
         /* « Pourquoi choisir HEMIP » : titre à gauche, cartes pleine largeur, puis images */
         #ecole.container_pourquoi { display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 24px; margin-top: 40px; }
         #ecole .why-head { width: 100%; max-width: 100%; text-align: left; align-self: flex-start; }
-        #ecole .why-head h1 { text-align: left; margin-left: 0; margin-right: auto; }
+        #ecole .why-head h2 { text-align: left; margin-left: 0; margin-right: auto; }
         #ecole .why-wide { width: 100%; max-width: 100%; }
         .why-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
         .why-item { padding: 20px 20px 22px; border: 1px solid #e6edf3; border-radius: 18px; background: #fff; min-width: 0; }
@@ -92,6 +97,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Aller au contenu</a>
 
 <header class="header">
 
@@ -244,6 +250,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 </header>
 
 <!-- CONTENUE DE LA PAGE -->
+<main id="main-content" tabindex="-1">
 
   <!-- ================= HERO ================= -->
         <section class="hero" id="accueil" data-home-carousel role="region" aria-roledescription="carrousel" aria-label="Accueil HEMIP : photos de l’école">
@@ -386,7 +393,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 
                     <span>Notre vision</span>
 
-                    <h3>
+                    <h3 role="heading" aria-level="2">
                         Former les leaders
                         de demain.
                     </h3>
@@ -419,14 +426,48 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
         
         
         
+     <!-- ================= L'EXCELLENCE HEMIP (scène 3D pilotée par le scroll) ================= -->
+        <section class="showcase" id="excellence" data-showcase aria-labelledby="showcase-title">
+            <div class="showcase-stage">
+                <canvas class="showcase-canvas" aria-hidden="true"></canvas>
+                <div class="showcase-copy">
+                    <h2 id="showcase-title">Là où le <em>management</em> rencontre l’<em>ingénierie</em>.</h2>
+                    <ol class="showcase-steps">
+                        <li class="showcase-step">
+                            <span class="step-num" aria-hidden="true">01</span>
+                            <div>
+                                <h3>Piloter</h3>
+                                <p>Gestion, finance, ressources humaines, droit des affaires, commerce international et logistique : des cursus pour diriger demain.</p>
+                            </div>
+                        </li>
+                        <li class="showcase-step">
+                            <span class="step-num" aria-hidden="true">02</span>
+                            <div>
+                                <h3>Concevoir</h3>
+                                <p>Génie logiciel, réseaux, électrotechnique, automatisation, maintenance et génie pétrolier : des filières tournées vers l’industrie.</p>
+                            </div>
+                        </li>
+                        <li class="showcase-step">
+                            <span class="step-num" aria-hidden="true">03</span>
+                            <div>
+                                <h3>Pratiquer</h3>
+                                <p>Laboratoires, ateliers et stages dans des entreprises partenaires : on manipule, on essaie, on recommence.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+                <div class="showcase-meter" aria-hidden="true"><span></span></div>
+            </div>
+        </section>
+
      <!-- section POURQUOI CHOISIR HEMIP-->  
       
         <section class="container_pourquoi" id="ecole">
     <!-- 1) Titre, aligné à gauche -->
     <div class="content_pourquoi why-head reveal">
-        <h1> Pourquoi choisir
+        <h2> Pourquoi choisir
             <span class="titre_pourquoi"> HEMIP ?</span>
-        </h1>
+        </h2>
     </div>
 
     <!-- 2) Cartes (même présentation que l'équipe académique) puis bouton -->
@@ -656,6 +697,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 
 </section>
 
+</main>
 <footer class="footer reveal">
     <div class="footer-container " id="footer">
 
@@ -750,8 +792,8 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 
 <script src="<?= asset('assets/js/main.js') ?>"></script>
   <script src="<?= asset('assets/js/home-sections.js') ?>" defer></script>
-  <script src="<?= asset('assets/js/marquee.js') ?>" defer></script>
 
   <script src="<?= asset('assets/js/pwa.js') ?>" defer></script>
+  <script type="module" src="<?= asset('assets/js/3d/motion.js') ?>"></script>
 </body>
 </html>
