@@ -31,7 +31,8 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 
      <!-- favicon -->
     <link rel="icon" type="image/png" href="assets/icons/hemip-192.png">
-    <title>Site web | HEMIP</title>
+    <title>HEMIP | Haute École de Management et d'Ingénierie la Percée</title>
+    <?php require_once __DIR__ . '/seo-meta.php'; seo_meta("HEMIP | Haute École de Management et d'Ingénierie la Percée", 'HEMIP, à Pointe-Noire : formations en gestion, informatique, génie industriel et pétrolier, avec laboratoires, ateliers et stages en entreprise partenaire.', 'index.php'); ?>
 
     <meta name="theme-color" content="#23a8eb">
     <meta name="application-name" content="HEMIP">

@@ -33,6 +33,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
      <!-- favicon -->
     <link rel="icon" type="image/png" href="assets/icons/hemip-192.png">
     <title>Questions fréquentes | HEMIP</title>
+    <?php require_once __DIR__ . '/seo-meta.php'; seo_meta('Questions fréquentes | HEMIP', "Réponses aux questions fréquentes sur les formations, l'inscription, les frais et la vie étudiante à HEMIP.", 'faq.php', 'assets/img/hemip-campus.jpg', false); ?>
     <meta name="description" content="Réponses aux questions fréquentes sur les formations, l'inscription, les frais et la vie étudiante à HEMIP.">
 
     <meta name="theme-color" content="#23a8eb">

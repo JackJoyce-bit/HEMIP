@@ -231,6 +231,7 @@ try {
     <script>document.documentElement.classList.add('js-motion');setTimeout(function(){document.documentElement.classList.add('motion-ready')},3500);</script>
 
   <title>Actualités | HEMIP</title>
+    <?php require_once __DIR__ . '/seo-meta.php'; seo_meta('Actualités | HEMIP', "Les dernières actualités de HEMIP : inscriptions, cérémonies, événements et vie de l'école.", 'actualite.php'); ?>
 
   <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/fonts.css') ?>">
 

@@ -13,6 +13,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <script>document.documentElement.classList.add('js-motion');setTimeout(function(){document.documentElement.classList.add('motion-ready')},3500);</script>
 <title>À propos | HEMIP</title>
+    <?php require_once __DIR__ . '/seo-meta.php'; seo_meta('À propos | HEMIP', "Histoire, vision, infrastructures et équipes de HEMIP, établissement d'enseignement supérieur privé agréé par le ministère de l'Enseignement supérieur du Congo.", 'a-propos.php'); ?>
 <link rel="stylesheet" href="<?= asset('assets/css/style.css') ?>">
 <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/fonts.css') ?>">
 <link href="<?= asset('assets/vendor/remixicon/remixicon.css') ?>" rel="stylesheet">

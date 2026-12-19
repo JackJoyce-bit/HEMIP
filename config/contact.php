@@ -39,6 +39,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte']) && $_SESSION['etudiant
     <link rel="stylesheet" href="<?= asset('assets/css/home-sections.css') ?>">
     <link rel="stylesheet" href="<?= asset('assets/css/independent-pages.css') ?>">
     <title>Contact | HEMIP</title>
+    <?php require_once __DIR__ . '/seo-meta.php'; seo_meta('Contact | HEMIP', 'Contactez l’équipe de la Haute École de Management et d’Ingénierie la Percée (HEMIP).', 'contact.php', 'assets/img/hemip-campus.jpg', false); ?>
   <link rel="stylesheet" href="<?= asset('assets/css/hemip-theme.css') ?>">
     <link rel="stylesheet" href="<?= asset('assets/css/responsive.css') ?>">
     <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/dm-sans.css') ?>">

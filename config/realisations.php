@@ -42,6 +42,7 @@ $message = "";
     <link rel="stylesheet" href="<?= asset('assets/css/pwa.css') ?>">
     <link rel="stylesheet" href="<?= asset('assets/css/independent-pages.css') ?>">
     <title>Nos réalisations | HEMIP</title>
+    <?php require_once __DIR__ . '/seo-meta.php'; seo_meta('Nos réalisations | HEMIP', 'Découvrir l’essai de valorisation des os de bétail présenté dans le dossier de HEMIP.', 'realisations.php', 'assets/img/hemip-campus.jpg', false); ?>
   <link rel="stylesheet" href="<?= asset('assets/css/hemip-theme.css') ?>">
     <link rel="stylesheet" href="<?= asset('assets/css/responsive.css') ?>">
     <link rel="stylesheet" href="<?= asset('assets/vendor/fonts/dm-sans.css') ?>">
