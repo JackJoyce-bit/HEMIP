@@ -431,7 +431,6 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
             <div class="showcase-stage">
                 <canvas class="showcase-canvas" aria-hidden="true"></canvas>
                 <div class="showcase-copy">
-                    <p class="showcase-kicker">L’excellence HEMIP</p>
                     <h2 id="showcase-title">Là où le <em>management</em> rencontre l’<em>ingénierie</em>.</h2>
                     <ol class="showcase-steps">
                         <li class="showcase-step">
@@ -793,7 +792,6 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 
 <script src="<?= asset('assets/js/main.js') ?>"></script>
   <script src="<?= asset('assets/js/home-sections.js') ?>" defer></script>
-  <script src="<?= asset('assets/js/marquee.js') ?>" defer></script>
 
   <script src="<?= asset('assets/js/pwa.js') ?>" defer></script>
   <script type="module" src="<?= asset('assets/js/3d/motion.js') ?>"></script>
