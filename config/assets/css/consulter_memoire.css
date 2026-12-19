@@ -1,0 +1,476 @@
+/* =========================================================
+   CONSULTATION DES MÉMOIRES - BIBLIOTHÈQUE NUMÉRIQUE HEMIP
+   Styles propres à la page de consultation
+   Le header et le footer restent gérés par le style global.
+   ========================================================= */
+
+:root {
+    --consult-blue: #0798d8;
+    --consult-light: #19b8f2;
+    --consult-dark: #06182c;
+    --consult-text: #1a2a3a;
+    --consult-muted: #5a6a7a;
+    --consult-border: #e5edf3;
+    --consult-background: #f5f8fb;
+}
+
+.consultation-page {
+    min-height: 70vh;
+    background: var(--consult-background);
+    color: var(--consult-text);
+}
+
+/* Bandeau de présentation */
+
+.consultation-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    overflow: hidden;
+    padding: 65px 7%;
+    background:
+        url('../img/biblio-catalogue-bg.jpg') center/cover no-repeat,
+        linear-gradient(120deg, rgba(6, 24, 44, 0.92), rgba(11, 54, 86, 0.89));
+    color: #fff;
+}
+
+.consultation-hero::after {
+    content: "";
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    right: 7%;
+    top: -160px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px rgba(255, 255, 255, 0.025),
+        0 0 0 70px rgba(255, 255, 255, 0.02);
+}
+
+.consultation-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
+    margin: auto;
+}
+
+.consultation-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 17px;
+    color: #7ed8ff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.consultation-hero h1 {
+    margin: 0 0 14px;
+    color: #fff;
+    font-size: clamp(29px, 4vw, 43px);
+    line-height: 1.2;
+}
+
+.consultation-hero p {
+    max-width: 650px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Contenu principal */
+
+.consultation-main {
+    width: min(1120px, 90%);
+    margin: 0 auto;
+    padding: 35px 0 75px;
+}
+
+/* Fil d'Ariane */
+
+.consultation-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 35px;
+    color: var(--consult-muted);
+    font-size: 13px;
+}
+
+.consultation-breadcrumb a {
+    color: var(--consult-blue);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.consultation-breadcrumb a:hover {
+    color: var(--consult-dark);
+}
+
+.consultation-breadcrumb span {
+    color: var(--consult-text);
+    font-weight: 600;
+}
+
+/* Titre et retour */
+
+.consultation-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 25px;
+    margin-bottom: 23px;
+}
+
+.consultation-label {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: var(--consult-blue);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.consultation-heading h2 {
+    margin: 0 0 8px;
+    color: var(--consult-dark);
+    font-size: 25px;
+}
+
+.consultation-heading p {
+    margin: 0;
+    color: var(--consult-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.consultation-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 11px 16px;
+    border: 1px solid var(--consult-border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--consult-dark);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.consultation-back:hover {
+    border-color: var(--consult-blue);
+    color: var(--consult-blue);
+    transform: translateY(-2px);
+}
+
+/* Conteneur du lecteur PDF */
+
+.pdf-viewer-card {
+    overflow: hidden;
+    border: 2px solid var(--consult-border);
+    border-top: 4px solid var(--consult-blue);
+    border-radius: 13px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    box-shadow: 0 8px 28px rgba(6, 24, 44, 0.06);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, transform 0.3s ease;
+    animation: pdf-card-pulse 7s ease-in-out infinite;
+}
+
+.pdf-viewer-card:hover {
+    border-color: var(--consult-blue);
+    border-top-width: 5px;
+    background: linear-gradient(180deg, #ffffff 0%, #e9f7fd 100%);
+    box-shadow: 0 12px 35px rgba(7, 152, 216, 0.18);
+    transform: translateY(-3px);
+    animation: none;
+}
+
+@keyframes pdf-card-pulse {
+    0%, 100% {
+        box-shadow: 0 8px 28px rgba(6, 24, 44, 0.06);
+    }
+    50% {
+        box-shadow: 0 12px 38px rgba(7, 152, 216, 0.12);
+    }
+}
+
+.pdf-viewer-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--consult-border);
+}
+
+.pdf-file-information {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.pdf-file-information > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 9px;
+    background: #fff0f0;
+    color: #e34c4c;
+    font-size: 25px;
+}
+
+.pdf-file-information strong,
+.pdf-file-information span {
+    display: block;
+}
+
+.pdf-file-information strong {
+    margin-bottom: 4px;
+    color: var(--consult-dark);
+    font-size: 14px;
+}
+
+.pdf-file-information span {
+    color: var(--consult-muted);
+    font-size: 12px;
+}
+
+.pdf-viewer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: 30px;
+    background: #eaf7ff;
+    color: #087eb5;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Zone de lecture */
+
+.pdf-viewer-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 510px;
+    padding: 35px 20px;
+    background:
+        linear-gradient(rgba(6, 24, 44, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 24, 44, 0.025) 1px, transparent 1px),
+        #eef3f7;
+    background-size: 25px 25px;
+}
+
+.pdf-empty-state {
+    max-width: 490px;
+    text-align: center;
+}
+
+.pdf-empty-visual {
+    width: 100%;
+    max-width: 200px;
+    height: 130px;
+
+    margin: 0 auto 20px;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+    box-shadow: 0 6px 20px rgba(6, 24, 44, 0.10);
+}
+
+.pdf-empty-visual img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.4s ease;
+}
+
+.pdf-viewer-card:hover .pdf-empty-visual img {
+    transform: scale(1.05);
+}
+
+.pdf-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 22px;
+    border-radius: 22px;
+    background: #fff;
+    color: #e34c4c;
+    font-size: 43px;
+    box-shadow: 0 8px 25px rgba(6, 24, 44, 0.08);
+}
+
+.pdf-empty-state h3 {
+    margin: 0 0 12px;
+    color: var(--consult-dark);
+    font-size: 19px;
+}
+
+.pdf-empty-state p {
+    margin: 0 auto 23px;
+    color: var(--consult-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.pdf-return-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 19px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--consult-blue), var(--consult-light));
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 17px rgba(7, 152, 216, 0.20);
+    transition: all 0.25s ease;
+}
+
+.pdf-return-button:hover {
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(7, 152, 216, 0.28);
+}
+
+/* Pied du lecteur */
+
+.pdf-viewer-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 21px;
+    border-top: 1px solid var(--consult-border);
+    color: var(--consult-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.pdf-viewer-footer i {
+    flex-shrink: 0;
+    color: var(--consult-blue);
+    font-size: 19px;
+}
+
+/* Information complémentaire */
+
+.consultation-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-top: 22px;
+    padding: 17px 19px;
+    border: 1px solid #d9edf8;
+    border-radius: 9px;
+    background: #edf8fd;
+}
+
+.consultation-notice > i {
+    flex-shrink: 0;
+    color: var(--consult-blue);
+    font-size: 21px;
+}
+
+.consultation-notice p {
+    margin: 0;
+    color: #426176;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Adaptation tablette */
+
+@media (max-width: 768px) {
+    .consultation-hero {
+        padding: 50px 6%;
+    }
+
+    .consultation-main {
+        width: 92%;
+        padding-top: 27px;
+    }
+
+    .consultation-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pdf-viewer-area {
+        min-height: 420px;
+    }
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 480px) {
+    .consultation-hero {
+        padding: 42px 5%;
+    }
+
+    .consultation-hero h1 {
+        font-size: 29px;
+    }
+
+    .consultation-hero p {
+        font-size: 13px;
+    }
+
+    .consultation-breadcrumb {
+        gap: 6px;
+        font-size: 11px;
+    }
+
+    .consultation-heading h2 {
+        font-size: 21px;
+    }
+
+    .consultation-back {
+        width: 100%;
+    }
+
+    .pdf-viewer-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .pdf-viewer-area {
+        min-height: 390px;
+        padding: 25px 16px;
+    }
+
+    .pdf-empty-state h3 {
+        font-size: 17px;
+    }
+
+    .pdf-empty-state p {
+        font-size: 13px;
+    }
+
+    .pdf-viewer-footer {
+        align-items: flex-start;
+        padding: 13px 15px;
+    }
+}
