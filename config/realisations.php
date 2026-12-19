@@ -148,6 +148,40 @@ $message = "";
         </div>
     </section>
 
+    <!-- ================= DE L'OS À LA POUDRE (scène 3D pilotée par le scroll) ================= -->
+    <section class="showcase showcase--lab" id="procede" data-lab aria-labelledby="lab-title">
+        <div class="showcase-stage">
+            <canvas class="showcase-canvas" aria-hidden="true"></canvas>
+            <div class="showcase-copy">
+                <h2 id="lab-title">De l’os à la <em>poudre</em>.</h2>
+                <ol class="showcase-steps">
+                    <li class="showcase-step">
+                        <span class="step-num" aria-hidden="true">01</span>
+                        <div>
+                            <h3>Traitement thermique</h3>
+                            <p>Un lot de 25 kg d’os frais passe dans un four électrique à température contrôlée : la pyrolyse se déroule entre 450 et 900 °C.</p>
+                        </div>
+                    </li>
+                    <li class="showcase-step">
+                        <span class="step-num" aria-hidden="true">02</span>
+                        <div>
+                            <h3>Refroidissement</h3>
+                            <p>Le matériau calciné refroidit avant les opérations de finition.</p>
+                        </div>
+                    </li>
+                    <li class="showcase-step">
+                        <span class="step-num" aria-hidden="true">03</span>
+                        <div>
+                            <h3>Broyage et récupération</h3>
+                            <p>Un broyeur à boulets réduit le matériau en poudre : le dossier rapporte 10 kg de poudre finale pour ce lot.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+            <div class="showcase-meter" aria-hidden="true"><span></span></div>
+        </div>
+    </section>
+
     <section class="achievement-section" aria-labelledby="achievement-results-title">
         <div class="achievement-wrap">
             <div class="achievement-heading">

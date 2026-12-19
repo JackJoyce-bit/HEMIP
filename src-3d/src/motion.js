@@ -43,6 +43,25 @@ if (webglAvailable()) {
       .catch((err) => console.warn('[HEMIP] Réseau 3D du hero indisponible :', err));
   }
 
+  const lab = document.querySelector('[data-lab]');
+  if (lab) {
+    whenNear(lab, '900px 0px', () => {
+      import('./lab.js')
+        .then((m) => m.initLab(lab, { reduce }))
+        .catch((err) => {
+          console.warn('[HEMIP] Scène 3D du procédé indisponible :', err);
+          lab.classList.add('showcase--static');
+        });
+    });
+  }
+
+  const globeHero = document.querySelector('[data-globe]');
+  if (globeHero) {
+    import('./globe.js')
+      .then((m) => m.initGlobe(globeHero, { reduce }))
+      .catch((err) => console.warn('[HEMIP] Globe 3D indisponible :', err));
+  }
+
   const showcase = document.querySelector('[data-showcase]');
   if (showcase) {
     whenNear(showcase, '900px 0px', () => {
@@ -57,6 +76,8 @@ if (webglAvailable()) {
 } else {
   const showcase = document.querySelector('[data-showcase]');
   if (showcase) showcase.classList.add('showcase--static');
+  const lab = document.querySelector('[data-lab]');
+  if (lab) lab.classList.add('showcase--static');
 }
 
 // Les positions changent quand les polices et images finissent de charger.

@@ -635,6 +635,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && hemip_csrf_valid($_POST['csrf'] ?? 
 
     </main>
 
+<script src="assets/js/password-toggle.js" defer></script>
 </body>
 
 </html>

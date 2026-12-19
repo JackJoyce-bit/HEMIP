@@ -202,7 +202,7 @@ function innerPages() {
   }
 
   gsap.utils.toArray('main h2, section h2').forEach((el) => {
-    if (el.closest('[hidden], dialog, .modal, #modal')) return;
+    if (el.closest('[hidden], dialog, .modal, #modal, .showcase')) return;
     gsap.from(el, {
       y: 30, opacity: 0, duration: 0.9, ease: 'power3.out',
       scrollTrigger: { trigger: el, start: 'top 92%', once: true },

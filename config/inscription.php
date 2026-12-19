@@ -1222,5 +1222,6 @@ function fermerMessageSucces() {
 </script>
  </div>
   <script src="assets/js/pwa.js" defer></script>
+<script src="assets/js/password-toggle.js" defer></script>
 </body>
 </html>

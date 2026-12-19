@@ -91,7 +91,8 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte']) && $_SESSION['etudiant
     </nav>
 </header>
 <main id="main-content" tabindex="-1" class="contact-page-main">
-    <section class="independent-page-hero" aria-labelledby="contact-page-title">
+    <section class="independent-page-hero independent-page-hero--globe" data-globe aria-labelledby="contact-page-title">
+        <canvas class="globe-canvas" aria-hidden="true"></canvas>
         <div class="independent-page-hero-inner">
             <div>
                 <p class="independent-page-eyebrow">Nous sommes à votre écoute</p>

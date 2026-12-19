@@ -1,43 +1,16 @@
 // Scène « L'excellence HEMIP » : toque de diplômé et objets des filières, pilotée par le scroll (GSAP ScrollTrigger).
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, PMREMGenerator, ACESFilmicToneMapping, PCFShadowMap, SRGBColorSpace,
-  CanvasTexture, DirectionalLight, PointLight, HemisphereLight, Group, Mesh, PlaneGeometry, ShadowMaterial,
+  WebGLRenderer, Scene, PerspectiveCamera, PMREMGenerator, ACESFilmicToneMapping, PCFShadowMap,
+  DirectionalLight, PointLight, HemisphereLight, Group, Mesh, PlaneGeometry, ShadowMaterial,
   BufferGeometry, BufferAttribute, Points, PointsMaterial, AdditiveBlending, MathUtils, Vector3,
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { buildCap, buildGear, buildNetwork, buildBook, buildFlask } from './objects.js';
+import { backdropTexture, dustSprite } from './scene-utils.js';
 
 gsap.registerPlugin(ScrollTrigger);
-
-function backdropTexture() {
-  const c = document.createElement('canvas');
-  c.width = 512; c.height = 512;
-  const g = c.getContext('2d');
-  const grad = g.createRadialGradient(330, 230, 20, 330, 230, 520);
-  grad.addColorStop(0, '#13527f');
-  grad.addColorStop(0.38, '#0a2a47');
-  grad.addColorStop(1, '#040f1b');
-  g.fillStyle = grad;
-  g.fillRect(0, 0, 512, 512);
-  const t = new CanvasTexture(c);
-  t.colorSpace = SRGBColorSpace;
-  return t;
-}
-
-function dustSprite() {
-  const c = document.createElement('canvas');
-  c.width = c.height = 64;
-  const g = c.getContext('2d');
-  const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-  grad.addColorStop(0, 'rgba(255,255,255,1)');
-  grad.addColorStop(0.35, 'rgba(255,255,255,0.35)');
-  grad.addColorStop(1, 'rgba(255,255,255,0)');
-  g.fillStyle = grad;
-  g.fillRect(0, 0, 64, 64);
-  return new CanvasTexture(c);
-}
 
 export function initShowcase(section, { reduce }) {
   const stage = section.querySelector('.showcase-stage');

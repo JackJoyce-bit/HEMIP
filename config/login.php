@@ -693,5 +693,6 @@ window.addEventListener("load",function(){setTimeout(function(){
   });
 },1200);});
 </script>
+<script src="assets/js/password-toggle.js" defer></script>
 </body>
 </html>

@@ -64,7 +64,7 @@ body { font-family: var(--mo-font); }
 #ecole.container_pourquoi::before {
   content: "";
   position: absolute;
-  inset: 0 -50vw;
+  inset: 0 min(0px, calc(50% - 50vw));
   z-index: -1;
   background:
     radial-gradient(60% 50% at 12% 0%, rgba(35, 168, 235, .10), transparent 70%),
@@ -242,3 +242,50 @@ body { font-family: var(--mo-font); }
 
 /* Libellés des chiffres du hero : 12 px minimum */
 .hero .hero-info .info-item span { font-size: .75rem; }
+
+/* ---------- Scène « De l'os à la poudre » (Réalisations) : réutilise les styles .showcase ---------- */
+.showcase--lab .showcase-stage::before {
+  background: radial-gradient(70% 80% at 72% 55%, #174a6f 0, #0a2a47 42%, #040f1b 100%);
+}
+
+/* ---------- Globe de la page Contact ---------- */
+.independent-page-hero--globe {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.independent-page-hero--globe .independent-page-hero-inner { position: relative; z-index: 2; }
+@media (min-width: 800px) {
+  /* Texte et liens à gauche, le globe occupe la droite */
+  .independent-page-hero--globe .independent-page-hero-inner { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 28px; }
+  .independent-page-hero--globe .independent-page-hero-inner > * { max-width: min(640px, 54%); }
+}
+.globe-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  pointer-events: none;
+  opacity: 0;
+}
+.globe--rendered .globe-canvas { display: block; }
+.independent-page-hero--globe.globe--rendered::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(8, 26, 44, .78) 0%, rgba(8, 26, 44, .46) 42%, rgba(8, 26, 44, 0) 68%);
+}
+@media (min-width: 800px) {
+  .independent-page-hero--globe { min-height: clamp(380px, 40vw, 520px); }
+}
+@media (max-width: 799px) {
+  .independent-page-hero--globe.globe--rendered::after {
+    background: linear-gradient(180deg, rgba(8, 26, 44, .74) 0%, rgba(8, 26, 44, .46) 55%, rgba(8, 26, 44, .12) 100%);
+  }
+}

@@ -57,5 +57,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </form>
   </section>
 </div></main>
+<script src="assets/js/password-toggle.js" defer></script>
 </body>
 </html>
