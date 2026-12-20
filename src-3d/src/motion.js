@@ -62,6 +62,13 @@ if (webglAvailable()) {
       .catch((err) => console.warn('[HEMIP] Globe 3D indisponible :', err));
   }
 
+  const faqScene = document.querySelector('[data-faq-scene]');
+  if (faqScene) {
+    import('./faq-scene.js')
+      .then((m) => m.initFaqScene(faqScene, { reduce }))
+      .catch((err) => console.warn('[HEMIP] Scène 3D de la FAQ indisponible :', err));
+  }
+
   const showcase = document.querySelector('[data-showcase]');
   if (showcase) {
     whenNear(showcase, '900px 0px', () => {

@@ -1774,6 +1774,14 @@ table { max-width: 100%; }
     .nav-list > li > a, .dropdown-btn { padding-inline: 8px; font-size: 13px; }
 }
 
+@media (min-width: 769px) and (max-width: 860px) {
+    .navbar { padding-inline: 10px; }
+    .logo { gap: 6px; font-size: 17px; }
+    .logo img { width: 36px; height: 36px; }
+    .nav-list > li > a, .dropdown-btn { padding-inline: 4px; font-size: 12px; white-space: nowrap; }
+    .nav-list .install-btn, .nav-list [id*="install"] { padding-inline: 10px; }
+}
+
 @media (max-width: 768px) {
     .navbar { padding-inline: 16px; }
     .nav-list { max-height: calc(100dvh - 65px); overflow-y: auto; overscroll-behavior: contain; }

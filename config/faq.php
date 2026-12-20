@@ -221,7 +221,8 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
 </header>
 
     <main id="main-content" tabindex="-1">
-        <section class="faq-hero" aria-labelledby="faq-title">
+        <section class="faq-hero faq-hero--scene" data-faq-scene aria-labelledby="faq-title">
+            <canvas class="faq-canvas" aria-hidden="true"></canvas>
             <span class="faq-eyebrow">Questions fréquentes</span>
             <h1 id="faq-title">Une question ?<br><em>Commençons ici.</em></h1>
             <p>Les informations essentielles pour avancer sereinement dans votre projet d’études à HEMIP.</p>
