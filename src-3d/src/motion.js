@@ -62,6 +62,18 @@ if (webglAvailable()) {
       .catch((err) => console.warn('[HEMIP] Globe 3D indisponible :', err));
   }
 
+  const campus = document.querySelector('[data-campus]');
+  if (campus) {
+    whenNear(campus, '900px 0px', () => {
+      import('./campus.js')
+        .then((m) => m.initCampus(campus, { reduce }))
+        .catch((err) => {
+          console.warn('[HEMIP] Scène 3D du campus indisponible :', err);
+          campus.classList.add('showcase--static');
+        });
+    });
+  }
+
   const faqScene = document.querySelector('[data-faq-scene]');
   if (faqScene) {
     import('./faq-scene.js')
@@ -85,6 +97,8 @@ if (webglAvailable()) {
   if (showcase) showcase.classList.add('showcase--static');
   const lab = document.querySelector('[data-lab]');
   if (lab) lab.classList.add('showcase--static');
+  const campusFallback = document.querySelector('[data-campus]');
+  if (campusFallback) campusFallback.classList.add('showcase--static');
 }
 
 // Les positions changent quand les polices et images finissent de charger.

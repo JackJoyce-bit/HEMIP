@@ -378,7 +378,8 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
         <h1>À propos de HEMIP</h1><p>HEMIP est un établissement privé d’enseignement supérieur, définitivement agréé par le ministère de l’Enseignement supérieur de la République du Congo. Présente à Pointe-Noire depuis 2013, l’institution accompagne les étudiants dans leur formation et les aide à acquérir les connaissances et les compétences nécessaires pour réussir leur insertion dans le monde professionnel.</p>
     </section>
 
-    <main id="main-content" tabindex="-1" class="about-wrap">
+    <main id="main-content" tabindex="-1">
+    <div class="about-wrap">
 
     <section class="about-section">
         <div class="about-heading">
@@ -460,6 +461,43 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
         </div>
     </section>
 
+    </div>
+
+    <!-- ================= LE CAMPUS (scène 3D pilotée par le scroll) ================= -->
+    <section class="showcase showcase--campus" id="campus" data-campus aria-labelledby="campus-title">
+        <div class="showcase-stage">
+            <canvas class="showcase-canvas" aria-hidden="true"></canvas>
+            <div class="showcase-copy">
+                <h2 id="campus-title">Le campus, <em>pièce par pièce</em>.</h2>
+                <ol class="showcase-steps">
+                    <li class="showcase-step">
+                        <span class="step-num" aria-hidden="true">01</span>
+                        <div>
+                            <h3>Salles de classe</h3>
+                            <p>14 salles de classe accueillent les enseignements.</p>
+                        </div>
+                    </li>
+                    <li class="showcase-step">
+                        <span class="step-num" aria-hidden="true">02</span>
+                        <div>
+                            <h3>Ateliers et laboratoires</h3>
+                            <p>Un atelier mécanique, un atelier électrique et des laboratoires de chimie, d’informatique et d’électronique pour pratiquer.</p>
+                        </div>
+                    </li>
+                    <li class="showcase-step">
+                        <span class="step-num" aria-hidden="true">03</span>
+                        <div>
+                            <h3>760 étudiants</h3>
+                            <p>760 étudiants suivent leur formation sur le site de Pointe-Noire, avec une extension à Nkayi.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+            <div class="showcase-meter" aria-hidden="true"><span></span></div>
+        </div>
+    </section>
+
+    <div class="about-wrap about-wrap--after">
     <section class="about-section" id="recherche">
         <div class="about-heading">
             <div class="about-icon">
@@ -694,6 +732,7 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
             </div>
         </div>
     </section>
+    </div>
 </main>
 <footer class="footer reveal">
     <div class="footer-container " id="footer">

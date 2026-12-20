@@ -303,3 +303,9 @@ body { font-family: var(--mo-font); }
   .faq-hero--scene > :not(.faq-canvas) { max-width: min(600px, 54%); }
   .faq-hero--scene p { margin-inline: 0; }
 }
+
+/* ---------- Scène « Le campus » (À propos) : réutilise les styles .showcase ---------- */
+.showcase--campus .showcase-stage::before {
+  background: radial-gradient(70% 80% at 70% 50%, #174a6f 0, #0a2a47 42%, #040f1b 100%);
+}
+.about-wrap--after { padding-top: 40px; }
