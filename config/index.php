@@ -190,6 +190,8 @@ $etudiantConnecte = isset($_SESSION['etudiant_connecte'])
             <li>
                 <a href="realisations.php">Nos réalisations</a>
             </li>
+            <li><a
+            href="bibliotheque.php">Bibliothèque</a></li>
 
             <li>
                 <a href="contact.php">Contact</a>

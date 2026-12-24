@@ -1,0 +1,179 @@
+/* =========================================================
+   CATALOGUE DES MÉMOIRES — prolonge la page Bibliothèque (mêmes jetons .bk-*)
+   Bannière compacte avec étagère 3D, panneau de recherche, pastilles de filtres.
+   ========================================================= */
+
+/* ---------- Bannière compacte ---------- */
+.bk-hero--compact {
+    min-height: 0;
+    padding: 126px 0 124px;
+}
+.bk-hero--compact h1 { margin: 18px 0 16px; font-size: clamp(2.2rem, 4.6vw, 3.9rem); }
+.bk-hero--compact .bk-lead { margin-bottom: 0; }
+.bk-hero--compact .bk-facts { margin-top: 26px; padding-top: 18px; }
+
+.bk-crumbs {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #cfe9fa;
+    font-size: .92rem;
+    font-weight: 600;
+}
+.bk-crumbs a { color: var(--bk-gold-soft); text-decoration: none; border-bottom: 1px solid transparent; }
+.bk-crumbs a:hover { border-bottom-color: currentColor; }
+.bk-crumbs a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
+.bk-crumbs i { color: rgba(255, 255, 255, .55); font-size: 1.1rem; }
+.bk-crumbs span { color: #fff; }
+
+/* ---------- Zone catalogue ---------- */
+.bk-catalogue {
+    position: relative;
+    overflow-x: clip; /* les cartes inclinées à l'entrée ne doivent pas élargir la page */
+    padding: 34px 0 100px;
+    background: var(--bk-paper);
+}
+
+/* ---------- Panneau de recherche ---------- */
+.bk-panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 18px 16px;
+    margin: 0 0 30px;
+    padding: 26px 28px 28px;
+    border: 1px solid #e6dcc2;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 22px 50px -28px rgba(12, 42, 69, .35), 0 2px 0 rgba(227, 176, 75, .5) inset;
+}
+.bk-panel-title {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--bk-navy);
+    font-family: var(--mo-serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -.005em;
+}
+.bk-panel-title i { color: var(--bk-gold-ink); font-size: 1.35rem; }
+
+.bk-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.bk-field label {
+    color: var(--bk-muted);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+}
+.bk-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    border: 1.5px solid #d5dde4;
+    border-radius: 14px;
+    background: #fbfcfd;
+    transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.bk-input:hover { border-color: #aebdc9; }
+.bk-input:focus-within { border-color: var(--bk-blue-deep); background: #fff; box-shadow: 0 0 0 4px rgba(35, 168, 235, .22); }
+.bk-input > i { position: absolute; left: 15px; color: var(--bk-blue-deep); font-size: 1.25rem; pointer-events: none; }
+.bk-input input, .bk-input select {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    color: var(--bk-ink);
+    font-family: var(--mo-font);
+    font-size: 1rem;
+    outline: none;
+}
+.bk-input input { padding-left: 46px; }
+.bk-input input::placeholder { color: #7a8b99; }
+.bk-input--select select { appearance: none; -webkit-appearance: none; padding-right: 42px; cursor: pointer; text-overflow: ellipsis; }
+.bk-input--select > i { left: auto; right: 14px; color: var(--bk-navy); }
+.bk-panel-submit { min-height: 52px; padding: 0 28px; white-space: nowrap; }
+
+/* ---------- Barre de résultats et filtres actifs ---------- */
+.bk-results-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin: 0 0 24px;
+    scroll-margin-top: 96px;
+}
+.bk-results-count { margin: 0; color: var(--bk-muted); font-size: 1rem; }
+.bk-results-count strong {
+    margin-right: 4px;
+    color: var(--bk-navy);
+    font-family: var(--mo-serif);
+    font-size: 1.7rem;
+    font-variant-numeric: lining-nums;
+    font-weight: 600;
+}
+.bk-active { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.bk-active a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid #ecd9a4;
+    border-radius: 999px;
+    background: #fdf3d6;
+    color: #5b3f08;
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.bk-active a:hover { background: #f7e4ab; border-color: #e0bd62; transform: translateY(-1px); }
+.bk-active a:focus-visible { outline: 3px solid var(--bk-blue-deep); outline-offset: 2px; }
+.bk-active a i { font-size: 1.05rem; }
+.bk-active .bk-active-reset { border-color: #cdd7df; background: #fff; color: var(--bk-navy); }
+.bk-active .bk-active-reset:hover { background: var(--bk-navy); border-color: var(--bk-navy); color: #fff; }
+
+/* ---------- Résultats ---------- */
+.bk-catalogue .memoire-pagination { margin-top: 44px; }
+.bk-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: #fdecec;
+    color: #a12b2b;
+    font-size: 2.1rem;
+}
+.bk-empty .bk-btn { margin-top: 8px; }
+
+/* ---------- Tablette ---------- */
+@media (max-width: 1020px) {
+    .bk-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .bk-field--search { grid-column: 1 / -1; }
+    .bk-panel-submit { grid-column: 1 / -1; width: 100%; }
+}
+
+@media (max-width: 899px) {
+    .bk-hero--compact { min-height: 0; padding: 300px 0 96px; align-items: flex-end; }
+    .bk-hero--compact h1 { font-size: clamp(2rem, 8vw, 2.7rem); }
+    .bk-catalogue { padding: 26px 0 76px; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+    .bk-hero--compact { padding: 270px 0 90px; }
+    .bk-panel { grid-template-columns: 1fr; gap: 16px; padding: 22px 18px 22px; border-radius: 18px; }
+    .bk-panel-title { font-size: 1.2rem; }
+    .bk-results-bar { flex-direction: column; align-items: flex-start; }
+    .bk-active a { min-height: 42px; }
+}
