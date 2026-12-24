@@ -2,6 +2,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initDomMotion } from './dom-motion.js';
+import { initLibraryMotion } from './library-motion.js';
 
 gsap.registerPlugin(ScrollTrigger);
 // Les animations suivent le temps réel, même sur un poste lent (pas de ralentissement artificiel).
@@ -34,6 +35,7 @@ function whenNear(el, margin, callback) {
 }
 
 initDomMotion({ reduce });
+if (document.querySelector('[data-library]')) initLibraryMotion({ reduce });
 
 if (webglAvailable()) {
   const hero = document.querySelector('.hero');
@@ -81,6 +83,32 @@ if (webglAvailable()) {
       .catch((err) => console.warn('[HEMIP] Scène 3D de la FAQ indisponible :', err));
   }
 
+  const bookHero = document.querySelector('[data-book-hero]');
+  if (bookHero) {
+    import('./book-hero.js')
+      .then((m) => m.initBookHero(bookHero, { reduce }))
+      .catch((err) => console.warn('[HEMIP] Livre 3D de la bannière indisponible :', err));
+  }
+
+  const shelfHero = document.querySelector('[data-shelf-hero]');
+  if (shelfHero) {
+    import('./shelf-hero.js')
+      .then((m) => m.initShelfHero(shelfHero, { reduce }))
+      .catch((err) => console.warn('[HEMIP] Étagère 3D du catalogue indisponible :', err));
+  }
+
+  const bookScene = document.querySelector('[data-book-scene]');
+  if (bookScene) {
+    whenNear(bookScene, '900px 0px', () => {
+      import('./book-scene.js')
+        .then((m) => m.initBookScene(bookScene, { reduce }))
+        .catch((err) => {
+          console.warn('[HEMIP] Scène 3D du livre indisponible :', err);
+          bookScene.classList.add('showcase--static');
+        });
+    });
+  }
+
   const showcase = document.querySelector('[data-showcase]');
   if (showcase) {
     whenNear(showcase, '900px 0px', () => {
@@ -99,6 +127,8 @@ if (webglAvailable()) {
   if (lab) lab.classList.add('showcase--static');
   const campusFallback = document.querySelector('[data-campus]');
   if (campusFallback) campusFallback.classList.add('showcase--static');
+  const bookFallback = document.querySelector('[data-book-scene]');
+  if (bookFallback) bookFallback.classList.add('showcase--static');
 }
 
 // Les positions changent quand les polices et images finissent de charger.

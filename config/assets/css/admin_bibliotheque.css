@@ -1,0 +1,773 @@
+/* =========================================================
+   ADMINISTRATION DE LA BIBLIOTHÈQUE NUMÉRIQUE HEMIP
+   Styles spécifiques - header et footer non modifiés
+   ========================================================= */
+
+:root {
+    --admin-blue: #0798d8;
+    --admin-light: #19b8f2;
+    --admin-dark: #06182c;
+    --admin-text: #263648;
+    --admin-muted: #718096;
+    --admin-border: #e5edf3;
+    --admin-bg: #f5f8fb;
+}
+
+.admin-biblio-page {
+    min-height: 70vh;
+    background: var(--admin-bg);
+    color: var(--admin-text);
+}
+
+/* Bandeau */
+
+.admin-biblio-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 60px 7%;
+    background:
+        url('../img/biblio-catalogue-bg.jpg') center/cover no-repeat,
+        radial-gradient(
+            ellipse at 30% 70%,
+            rgba(25, 184, 242, 0.30),
+            transparent 50%
+        ),
+        linear-gradient(120deg, rgba(6, 24, 44, 0.96), rgba(11, 54, 86, 0.92));
+    color: #fff;
+}
+
+.admin-biblio-hero::after {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    right: 8%;
+    top: -160px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    box-shadow: 0 0 0 35px rgba(255,255,255,.025),
+                0 0 0 70px rgba(255,255,255,.02);
+}
+
+.admin-biblio-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: auto;
+}
+
+.admin-biblio-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 15px;
+    color: #7ed8ff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.admin-biblio-hero h1 {
+    margin: 0 0 13px;
+    color: #fff;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.2;
+}
+
+.admin-biblio-hero p {
+    max-width: 650px;
+    margin: 0;
+    color: rgba(255,255,255,.78);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Contenu */
+
+.admin-biblio-main {
+    width: min(1120px, 90%);
+    margin: auto;
+    padding: 30px 0 75px;
+}
+
+.admin-biblio-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.admin-biblio-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--admin-muted);
+    font-size: 13px;
+}
+
+.admin-biblio-breadcrumb a {
+    color: var(--admin-blue);
+    text-decoration: none;
+}
+
+.admin-biblio-breadcrumb span {
+    color: var(--admin-dark);
+    font-weight: 600;
+}
+
+.admin-biblio-mode {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border-radius: 30px;
+    background: #eaf7ff;
+    color: #087eb5;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Introduction */
+
+.admin-biblio-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.admin-biblio-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: var(--admin-blue);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.admin-biblio-welcome h2,
+.admin-panel-heading h2 {
+    margin: 0 0 8px;
+    color: var(--admin-dark);
+    font-size: 24px;
+}
+
+.admin-biblio-welcome p,
+.admin-panel-heading p {
+    margin: 0;
+    color: var(--admin-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.admin-add-button,
+.admin-save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 19px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--admin-blue), var(--admin-light));
+    background-size: 200% 200%;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 17px rgba(7,152,216,.18);
+    transition: transform .2s ease, box-shadow .2s ease, background-position .2s ease;
+    animation: gradient-shift 3s ease infinite;
+}
+
+.admin-add-button:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(7,152,216,.25);
+    background-position: 100% 100%;
+}
+
+/* Statistiques */
+
+.admin-biblio-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-bottom: 27px;
+}
+
+.admin-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 20px 16px;
+    border: 2px solid var(--admin-border);
+    border-left: 4px solid var(--admin-blue);
+    border-radius: 11px;
+    background: linear-gradient(145deg, #ffffff 0%, #f8fbff 100%);
+    box-shadow: 0 5px 18px rgba(6,24,44,.035);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    animation: stat-card-breathe 5s ease-in-out infinite;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-left-width: 5px;
+    background: linear-gradient(145deg, #ffffff 0%, #e9f7fd 100%);
+    box-shadow: 0 12px 30px rgba(7, 152, 216, 0.15);
+    animation: none;
+}
+
+@keyframes stat-card-breathe {
+    0%, 100% {
+        box-shadow: 0 5px 18px rgba(6, 24, 44, 0.035);
+    }
+    50% {
+        box-shadow: 0 8px 25px rgba(7, 152, 216, 0.10);
+    }
+}
+
+.admin-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    border-radius: 10px;
+    font-size: 21px;
+}
+
+.stat-blue {
+    background: #e8f6fd;
+    color: #078cc8;
+}
+
+.stat-green {
+    background: #e9f8f0;
+    color: #239b63;
+}
+
+.stat-orange {
+    background: #fff4e8;
+    color: #df8b27;
+}
+
+.stat-purple {
+    background: #f1edff;
+    color: #8064c9;
+}
+
+.admin-stat-card span,
+.admin-stat-card strong,
+.admin-stat-card small {
+    display: block;
+}
+
+.admin-stat-card span {
+    margin-bottom: 5px;
+    color: var(--admin-muted);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.admin-stat-card strong {
+    margin-bottom: 4px;
+    color: var(--admin-dark);
+    font-size: 25px;
+}
+
+.admin-stat-card small {
+    color: #98a5b3;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+/* Panneaux */
+
+.admin-panel {
+    margin-bottom: 25px;
+    padding: 27px;
+    border: 2px solid var(--admin-border);
+    border-top: 4px solid var(--admin-blue);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 6px 22px rgba(6,24,44,.035);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-panel:hover {
+    border-color: var(--admin-blue);
+    border-top-width: 5px;
+    box-shadow: 0 10px 30px rgba(7, 152, 216, 0.12);
+}
+
+.admin-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.admin-panel-heading h2 {
+    font-size: 21px;
+}
+
+.admin-panel-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #eaf7ff;
+    color: var(--admin-blue);
+    font-size: 24px;
+}
+
+.admin-form-illustration {
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 2px solid var(--admin-border);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(6, 24, 44, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-form-illustration:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(7, 152, 216, 0.12);
+}
+
+/* Formulaire */
+
+.admin-form-section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 19px;
+    color: var(--admin-dark);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.admin-form-section-title i {
+    color: var(--admin-blue);
+    font-size: 19px;
+}
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px;
+}
+
+.admin-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.admin-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.admin-form-group label {
+    color: var(--admin-dark);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.admin-form-group input,
+.admin-form-group select,
+.admin-form-group textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 13px;
+    border: 1px solid #dce5ec;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: var(--admin-text);
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.admin-form-group input:focus,
+.admin-form-group select:focus,
+.admin-form-group textarea:focus {
+    border-color: var(--admin-blue);
+    box-shadow: 0 0 0 3px rgba(7,152,216,.10);
+}
+
+.admin-form-group textarea {
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.admin-form-group small {
+    color: var(--admin-muted);
+    font-size: 11px;
+}
+
+.admin-form-divider {
+    height: 1px;
+    margin: 27px 0;
+    background: var(--admin-border);
+}
+
+/* Import PDF */
+
+.admin-upload-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px;
+    border: 2px dashed #c9e3f0;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #f7fbfe 0%, #ffffff 100%);
+    text-align: center;
+    transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+}
+
+.admin-upload-area:hover {
+    border-color: var(--admin-blue);
+    background: linear-gradient(145deg, #e9f7fd 0%, #ffffff 100%);
+    transform: translateY(-2px);
+}
+
+.admin-upload-area > i {
+    margin-bottom: 12px;
+    color: var(--admin-blue);
+    font-size: 37px;
+}
+
+.admin-upload-area h3 {
+    margin: 0 0 7px;
+    color: var(--admin-dark);
+    font-size: 15px;
+}
+
+.admin-upload-area p {
+    margin: 0 0 17px;
+    color: var(--admin-muted);
+    font-size: 12px;
+}
+
+.admin-upload-area input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+}
+
+.admin-upload-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 17px;
+    border: 1px solid var(--admin-blue);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--admin-blue);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.admin-upload-button:hover {
+    background: var(--admin-blue);
+    color: #fff;
+}
+
+.admin-upload-filename {
+    margin-top: 12px;
+    color: var(--admin-dark);
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.admin-upload-area > small {
+    margin-top: 9px;
+    color: #93a0ad;
+    font-size: 10px;
+}
+
+/* Actions du formulaire */
+
+.admin-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 11px;
+    margin-top: 24px;
+}
+
+.admin-reset-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 17px;
+    border: 1px solid var(--admin-border);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--admin-text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-save-button {
+    cursor: not-allowed;
+    opacity: .55;
+    box-shadow: none;
+}
+
+.admin-form-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 17px 0 0;
+    color: var(--admin-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.admin-form-note i {
+    color: var(--admin-blue);
+    font-size: 16px;
+}
+
+/* Liste des mémoires */
+
+.admin-list-toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.admin-list-search {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 9px;
+    padding: 0 12px;
+    border: 1px solid var(--admin-border);
+    border-radius: 7px;
+    color: var(--admin-muted);
+}
+
+.admin-list-search input {
+    width: 100%;
+    padding: 11px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 12px;
+}
+
+.admin-list-toolbar select {
+    min-width: 155px;
+    padding: 10px;
+    border: 1px solid var(--admin-border);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--admin-muted);
+    font-size: 12px;
+}
+
+/* État vide */
+
+.admin-empty-state {
+    padding: 40px 20px;
+    border: 2px dashed #dce7ee;
+    border-top: 4px solid var(--admin-blue);
+    border-radius: 12px;
+    background: linear-gradient(145deg, #ffffff 0%, #f8fbff 100%);
+    text-align: center;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.admin-empty-state:hover {
+    border-color: var(--admin-blue);
+    border-top-width: 5px;
+    box-shadow: 0 8px 25px rgba(7, 152, 216, 0.12);
+    transform: translateY(-2px);
+}
+
+.admin-empty-visual {
+    width: 100%;
+    max-width: 250px;
+    height: 160px;
+
+    margin: 0 auto 20px;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+    box-shadow: 0 6px 20px rgba(6, 24, 44, 0.10);
+}
+
+.admin-empty-visual img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.4s ease;
+}
+
+.admin-empty-state:hover .admin-empty-visual img {
+    transform: scale(1.05);
+}
+
+.admin-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 17px;
+    border-radius: 18px;
+    background: #eaf7ff;
+    color: var(--admin-blue);
+    font-size: 33px;
+}
+
+.admin-empty-state h3 {
+    margin: 0 0 9px;
+    color: var(--admin-dark);
+    font-size: 16px;
+}
+
+.admin-empty-state p {
+    max-width: 500px;
+    margin: 0 auto 19px;
+    color: var(--admin-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.admin-empty-state a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--admin-blue);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.admin-empty-state a:hover {
+    color: var(--admin-dark);
+}
+
+/* Tablette */
+
+@media (max-width: 950px) {
+    .admin-biblio-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .admin-biblio-hero {
+        padding: 43px 6%;
+    }
+
+    .admin-biblio-main {
+        width: 92%;
+        padding-top: 23px;
+    }
+
+    .admin-biblio-topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 27px;
+    }
+
+    .admin-biblio-welcome {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .admin-add-button {
+        width: 100%;
+    }
+
+    .admin-biblio-stats {
+        gap: 10px;
+    }
+
+    .admin-stat-card {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 12px;
+    }
+
+    .admin-stat-card strong {
+        font-size: 22px;
+    }
+
+    .admin-panel {
+        padding: 19px 15px;
+    }
+
+    .admin-panel-heading h2 {
+        font-size: 19px;
+    }
+
+    .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form-group.full-width {
+        grid-column: auto;
+    }
+
+    .admin-form-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .admin-form-actions button {
+        width: 100%;
+    }
+
+    .admin-list-toolbar {
+        flex-direction: column;
+    }
+
+    .admin-list-toolbar select {
+        width: 100%;
+    }
+
+    .admin-empty-state {
+        padding: 30px 15px;
+    }
+}
+
+/* Animation des gradients pour les boutons */
+
+@keyframes gradient-shift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}

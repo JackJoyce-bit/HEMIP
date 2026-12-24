@@ -1774,12 +1774,27 @@ table { max-width: 100%; }
     .nav-list > li > a, .dropdown-btn { padding-inline: 8px; font-size: 13px; }
 }
 
-@media (min-width: 769px) and (max-width: 860px) {
+/* Le lien « Bibliothèque » allonge la barre : on compacte jusqu'à 1000 px. */
+@media (min-width: 769px) and (max-width: 1000px) {
     .navbar { padding-inline: 10px; }
     .logo { gap: 6px; font-size: 17px; }
     .logo img { width: 36px; height: 36px; }
-    .nav-list > li > a, .dropdown-btn { padding-inline: 4px; font-size: 12px; white-space: nowrap; }
+    .nav-list > li > a, .dropdown-btn { padding-inline: 3px; font-size: 12px; white-space: nowrap; }
     .nav-list .install-btn, .nav-list [id*="install"] { padding-inline: 10px; }
+    /* Connecté : l'icône du tableau de bord ou de l'espace étudiant suffit à cette largeur. */
+    .nav-list .admin-status { display: none; }
+}
+
+@media (min-width: 769px) and (max-width: 900px) {
+    /* Le nom reste porté par le logo (texte alternatif). */
+    .logo span { display: none; }
+    .nav-list > li > a, .dropdown-btn { padding-inline: 2px; font-size: 11.5px; }
+}
+
+@media (min-width: 1101px) and (max-width: 1360px) {
+    .navbar { padding-inline: 20px; }
+    .nav-list { gap: 2px; }
+    .nav-list > li > a, .dropdown-btn { padding-inline: 8px; font-size: 14px; }
 }
 
 @media (max-width: 768px) {

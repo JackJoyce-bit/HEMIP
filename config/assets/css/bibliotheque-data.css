@@ -1,0 +1,513 @@
+/* =========================================================
+   BIBLIOTHÈQUE NUMÉRIQUE — éléments alimentés par la base
+   Cartes de mémoires, pagination, lecteur PDF, liste d'administration.
+   Chargé après les feuilles propres à chaque page.
+   ========================================================= */
+
+:root {
+    --memoire-blue: #0798d8;
+    --memoire-blue-dark: #0a6fa5;
+    --memoire-dark: #06182c;
+    --memoire-text: #1a2a3a;
+    --memoire-muted: #5a6a7a;
+    --memoire-border: #d5e8f4;
+    --memoire-soft: #edf8fe;
+}
+
+/* ---------- Barre de navigation : statut de connexion lisible sur fond sombre ---------- */
+
+.admin-status,
+.admin-status span {
+    color: var(--hemip-bg, #fdfdfd);
+}
+
+/* ---------- Grille de cartes ---------- */
+
+.memoire-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 22px;
+    margin-top: 8px;
+}
+
+.memoire-card {
+    display: flex;
+    min-width: 0;
+}
+
+.memoire-card-link {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--memoire-border);
+    border-radius: 16px;
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(6, 24, 44, 0.06);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.memoire-card-link:hover,
+.memoire-card-link:focus-visible {
+    border-color: #75c8ee;
+    box-shadow: 0 16px 36px rgba(7, 152, 216, 0.16);
+    transform: translateY(-4px);
+}
+
+.memoire-card-link:focus-visible {
+    outline: 3px solid rgba(7, 152, 216, 0.35);
+    outline-offset: 2px;
+}
+
+.memoire-card-cover {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 112px;
+    background: linear-gradient(135deg, #0c2a45 0%, #0a6fa5 60%, #23a8eb 100%);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 44px;
+}
+
+.memoire-card-year {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 10px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .02em;
+}
+
+.memoire-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 20px 6px;
+}
+
+.memoire-card-filiere {
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: 30px;
+    background: var(--memoire-soft);
+    color: var(--memoire-blue-dark);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.memoire-card-body h3 {
+    margin: 0;
+    color: var(--memoire-dark);
+    font-size: 17px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.memoire-card-author {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    color: var(--memoire-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.memoire-card-summary {
+    margin: 0;
+    color: var(--memoire-muted);
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.memoire-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.memoire-card-tags li {
+    padding: 3px 9px;
+    border: 1px solid var(--memoire-border);
+    border-radius: 6px;
+    color: var(--memoire-muted);
+    font-size: 11px;
+}
+
+.memoire-card-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 20px 18px;
+    color: var(--memoire-blue-dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.memoire-home-count {
+    margin: 20px 0 0;
+    color: var(--memoire-muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ---------- Pagination ---------- */
+
+.memoire-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+    color: var(--memoire-muted);
+    font-size: 13px;
+}
+
+.memoire-pagination a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid #a9dcf4;
+    border-radius: 10px;
+    background: var(--memoire-soft);
+    color: #087eb5;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease;
+}
+
+.memoire-pagination a:hover,
+.memoire-pagination a:focus-visible {
+    background: var(--memoire-blue);
+    color: #fff;
+}
+
+/* ---------- Catalogue : recherche ---------- */
+
+.catalogue-filters .catalogue-submit {
+    background: linear-gradient(135deg, #0798d8 0%, #19b8f2 100%);
+    border-color: transparent;
+    color: #fff;
+}
+
+.catalogue-filters .catalogue-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 18px;
+    border: 1px solid #a9dcf4;
+    border-radius: 10px;
+    background: #fff;
+    color: #087eb5;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.catalogue-filters .catalogue-reset:hover {
+    border-color: var(--memoire-blue);
+}
+
+/* ---------- Fiche ---------- */
+
+.details-status.is-pending {
+    background: #fff4e5;
+    color: #a65f00;
+}
+
+.memoire-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.memoire-keywords li {
+    padding: 6px 13px;
+    border: 1px solid #a9dcf4;
+    border-radius: 30px;
+    background: var(--memoire-soft);
+    color: var(--memoire-blue-dark);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.details-summary {
+    overflow-wrap: anywhere;
+}
+
+.memoire-notfound {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 520px;
+    margin: 30px auto 50px;
+    padding: 44px 24px;
+    border: 1px solid var(--memoire-border);
+    border-radius: 18px;
+    background: #fff;
+    text-align: center;
+}
+
+.memoire-notfound > i {
+    color: var(--memoire-blue);
+    font-size: 46px;
+}
+
+.memoire-notfound h2 {
+    margin: 0;
+    color: var(--memoire-dark);
+}
+
+.memoire-notfound p {
+    margin: 0 0 8px;
+    color: var(--memoire-muted);
+}
+
+/* ---------- Lecteur PDF ---------- */
+
+.pdf-viewer-area:has(.memoire-pdf-frame) {
+    display: block;
+    min-height: 0;
+    padding: 0;
+}
+
+.memoire-pdf-frame {
+    display: block;
+    width: 100%;
+    height: min(82vh, 900px);
+    min-height: 460px;
+    border: 0;
+    background: #eef3f7;
+}
+
+.pdf-open-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    color: var(--memoire-blue-dark);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.pdf-open-link:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Administration ---------- */
+
+.memoire-flash {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0 0 20px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.memoire-flash > i {
+    flex: none;
+    font-size: 20px;
+}
+
+.memoire-flash ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.memoire-flash-success {
+    border: 1px solid #b7e4c7;
+    background: #eafaf0;
+    color: #1b6b3a;
+}
+
+.memoire-flash-error {
+    border: 1px solid #f3b9b6;
+    background: #fdeeed;
+    color: #a3231d;
+}
+
+.admin-memoire-form .memoire-flash {
+    margin-bottom: 22px;
+}
+
+/* Le style de base désactivait le bouton d'enregistrement : il est désormais actif. */
+.admin-form-actions .admin-save-button {
+    cursor: pointer;
+    opacity: 1;
+}
+
+.admin-form-actions {
+    flex-wrap: wrap;
+}
+
+.admin-form-actions .admin-reset-button {
+    text-decoration: none;
+}
+
+.admin-form-actions .admin-save-secondary {
+    border: 1px solid var(--memoire-blue);
+    background: #fff;
+    color: var(--memoire-blue-dark);
+}
+
+.admin-list-submit {
+    padding: 0 16px;
+    border: 1px solid #a9dcf4;
+    border-radius: 7px;
+    background: var(--memoire-soft);
+    color: #087eb5;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.admin-list-submit:hover {
+    background: var(--memoire-blue);
+    color: #fff;
+}
+
+.admin-memoire-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-memoire-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--memoire-border);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.admin-memoire-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.admin-memoire-info strong {
+    color: var(--memoire-dark);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.admin-memoire-info span {
+    color: var(--memoire-muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.admin-memoire-badge {
+    padding: 4px 11px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin-memoire-badge.is-published {
+    background: #eafaf0;
+    color: #1b6b3a;
+}
+
+.admin-memoire-badge.is-pending {
+    background: #fff4e5;
+    color: #a65f00;
+}
+
+.admin-memoire-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.admin-memoire-actions form {
+    margin: 0;
+}
+
+.admin-memoire-actions a,
+.admin-memoire-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--memoire-border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--memoire-blue-dark);
+    font-size: 17px;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.admin-memoire-actions a:hover,
+.admin-memoire-actions button:hover {
+    border-color: var(--memoire-blue);
+    background: var(--memoire-soft);
+}
+
+.admin-memoire-actions .is-danger {
+    color: #b3261e;
+}
+
+.admin-memoire-actions .is-danger:hover {
+    border-color: #e5a3a0;
+    background: #fdeeed;
+}
+
+@media (max-width: 720px) {
+    .admin-memoire-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .admin-memoire-actions {
+        grid-column: 1 / -1;
+    }
+
+    .admin-list-toolbar .admin-list-submit {
+        min-height: 42px;
+    }
+
+    .memoire-pdf-frame {
+        min-height: 420px;
+    }
+}
