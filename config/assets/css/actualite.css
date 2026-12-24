@@ -134,3 +134,28 @@ footer{
   .news-content{padding:18px}
   .news-content h2{overflow-wrap:anywhere}
 }
+
+/* Lien vers la page « La vie à HEMIP » */
+.news-header .vie-link{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  min-height:48px;
+  margin-top:26px;
+  padding:0 26px;
+  border:1px solid rgba(var(--hemip-bg-rgb), .45);
+  border-radius:50px;
+  color:var(--hemip-bg);
+  font-weight:600;
+  text-decoration:none;
+  transition:background .2s ease,border-color .2s ease;
+}
+.news-header .vie-link:hover,
+.news-header .vie-link:focus-visible{
+  background:var(--hemip-primary-strong);
+  border-color:var(--hemip-primary-strong);
+}
+.news-header .vie-link:focus-visible{
+  outline:3px solid var(--hemip-primary);
+  outline-offset:3px;
+}
