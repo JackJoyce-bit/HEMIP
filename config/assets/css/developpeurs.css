@@ -1,0 +1,390 @@
+/* =============================================================
+   DÉVELOPPEURS — page « Fait par nous, pour HEMIP »
+   Utilise la palette et le thème HEMIP (hemip-theme.css),
+   dans la même famille visuelle que la FAQ et À propos.
+   ============================================================= */
+
+/* ---------- En-tête de page ---------- */
+
+.dev-hero {
+  padding: 132px 20px 84px;
+  background: linear-gradient(135deg, var(--hemip-text), #16333f);
+  color: var(--hemip-bg);
+}
+
+.dev-hero-inner {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.dev-eyebrow {
+  display: inline-block;
+  padding: 8px 15px;
+  border: 1px solid rgba(var(--hemip-bg-rgb), 0.25);
+  border-radius: 30px;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dev-eyebrow--ink {
+  border-color: rgba(var(--hemip-text-rgb), 0.25);
+  color: var(--hemip-primary-strong);
+}
+
+.dev-hero h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.3rem, 7vw, 4.6rem);
+  line-height: 1.1;
+  margin: 20px 0 16px;
+}
+
+.dev-hero h1 em {
+  font-style: italic;
+  color: var(--hemip-primary);
+}
+
+.dev-hero p {
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.8;
+  font-size: 1.08rem;
+  opacity: 0.88;
+}
+
+/* ---------- Équipe ---------- */
+
+.dev-team {
+  width: min(1160px, 100% - 40px);
+  margin: 0 auto;
+  padding: 72px 0 88px;
+}
+
+.dev-intro {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  padding-bottom: 28px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid rgba(var(--hemip-neutral-rgb), 0.35);
+}
+
+.dev-intro h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+  color: var(--hemip-text);
+  margin: 0;
+}
+
+.dev-intro p {
+  margin: 0;
+  color: var(--hemip-muted);
+  font-size: 1.05rem;
+}
+
+.dev-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.dev-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--hemip-bg);
+  border: 1px solid rgba(var(--hemip-neutral-rgb), 0.35);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.dev-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(var(--hemip-primary-rgb), 0.55);
+  box-shadow: 0 18px 40px rgba(var(--hemip-text-rgb), 0.1);
+}
+
+/* Portrait : photo ou initiales */
+
+.dev-portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 240px;
+  background: var(--hemip-primary-soft);
+  overflow: hidden;
+}
+
+.dev-portrait::before,
+.dev-portrait::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(var(--hemip-primary-rgb), 0.22);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.dev-portrait::before { width: 210px; height: 210px; }
+.dev-portrait::after  { width: 154px; height: 154px; }
+
+.dev-portrait img {
+  position: relative;
+  z-index: 1;
+  width: 132px;
+  height: 132px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  border: 4px solid var(--hemip-bg);
+  box-shadow: 0 8px 22px rgba(var(--hemip-text-rgb), 0.16);
+  background: var(--hemip-bg);
+}
+
+.dev-avatar {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 4px solid var(--hemip-bg);
+  background: var(--hemip-primary-strong);
+  color: var(--hemip-bg);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 22px rgba(var(--hemip-text-rgb), 0.16);
+}
+
+.dev-index {
+  position: absolute;
+  top: 14px;
+  left: 18px;
+  z-index: 1;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  color: var(--hemip-primary-strong);
+}
+
+/* Corps de la carte */
+
+.dev-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 24px 24px 22px;
+}
+
+.dev-role {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 30px;
+  background: var(--hemip-primary-soft);
+  color: var(--hemip-primary-strong);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dev-body h3 {
+  margin: 14px 0 8px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.4rem;
+  line-height: 1.25;
+  color: var(--hemip-text);
+}
+
+.dev-text {
+  margin: 0 0 18px;
+  color: var(--hemip-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.dev-skills {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.dev-skills li {
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: var(--hemip-neutral-soft);
+  color: var(--hemip-text);
+  font-size: 0.82rem;
+}
+
+/* Liens */
+
+.dev-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.dev-skills + .dev-links {
+  margin-top: 20px;
+  border-top: 1px solid rgba(var(--hemip-neutral-rgb), 0.3);
+}
+
+.dev-link {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(var(--hemip-neutral-rgb), 0.45);
+  border-radius: 12px;
+  color: var(--hemip-neutral-dark);
+  font-size: 1.15rem;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.dev-link:hover,
+.dev-link:focus-visible {
+  background: var(--hemip-text);
+  border-color: var(--hemip-text);
+  color: var(--hemip-bg);
+}
+
+.dev-link--wa:hover,
+.dev-link--wa:focus-visible {
+  background: #12805a;
+  border-color: #12805a;
+}
+
+.dev-contact {
+  margin-left: auto;
+  white-space: nowrap;
+  color: var(--hemip-primary-strong);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dev-contact:hover {
+  text-decoration: underline;
+}
+
+.dev-link:focus-visible,
+.dev-contact:focus-visible,
+.dev-cta-link:focus-visible {
+  outline: 3px solid var(--hemip-primary);
+  outline-offset: 3px;
+}
+
+/* ---------- Appel à l'action ---------- */
+
+.dev-cta {
+  background: var(--hemip-primary-soft);
+  padding: 76px 20px;
+}
+
+.dev-cta-inner {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.dev-cta h2 {
+  margin: 18px 0 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.2;
+  color: var(--hemip-text);
+}
+
+.dev-cta-copy p {
+  margin: 0 0 20px;
+  color: var(--hemip-muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.dev-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 50px;
+  background: var(--hemip-primary-strong);
+  color: var(--hemip-bg);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.dev-cta-link:hover {
+  background: var(--hemip-text);
+  transform: translateY(-2px);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1020px) {
+  .dev-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dev-cta-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 680px) {
+  .dev-hero {
+    padding: 112px 18px 64px;
+  }
+
+  .dev-team {
+    padding: 52px 0 64px;
+  }
+
+  .dev-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .dev-portrait {
+    height: 210px;
+  }
+
+  .dev-cta {
+    padding: 56px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dev-card,
+  .dev-link,
+  .dev-cta-link {
+    transition: none;
+  }
+
+  .dev-card:hover,
+  .dev-cta-link:hover {
+    transform: none;
+  }
+}

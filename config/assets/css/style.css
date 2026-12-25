@@ -1040,6 +1040,32 @@ backdrop-filter: blur(8px);
     line-height: 1.8;
 }
 
+.footer-dev-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 18px;
+    padding: 0 18px;
+    border: 1px solid rgba(var(--hemip-bg-rgb), 0.3);
+    border-radius: 50px;
+    color: var(--hemip-bg);
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.footer-dev-link:hover,
+.footer-dev-link:focus-visible {
+    background: var(--hemip-primary-strong);
+    border-color: var(--hemip-primary-strong);
+}
+
+.footer-dev-link:focus-visible {
+    outline: 3px solid var(--hemip-primary);
+    outline-offset: 3px;
+}
+
 /* =========================
    TITRES
 ========================= */

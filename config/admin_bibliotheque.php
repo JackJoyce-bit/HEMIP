@@ -656,6 +656,8 @@ function admin_liste_url(array $filtres, int $page): string
                 <p class="footer-slogan">
                     « Nous formons des professionnels qualifiés et chevronnés »
                 </p>
+
+                <a class="footer-dev-link" href="developpeurs.php">Les développeurs <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
             </div>
 
             <div class="footer-col">

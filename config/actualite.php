@@ -744,6 +744,11 @@ try {
       Ne ratez rien des derniers évènements !
     </p>
 
+    <a class="vie-link" href="vie-etudiante.php">
+      Découvrir la vie à HEMIP
+      <i class="ri-arrow-right-line" aria-hidden="true"></i>
+    </a>
+
   </div>
 
 </div>
@@ -1227,6 +1232,8 @@ try {
                 qualifiés et chevronnés »
 
             </p>
+
+            <a class="footer-dev-link" href="developpeurs.php">Les développeurs <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
 
         </div>
 
